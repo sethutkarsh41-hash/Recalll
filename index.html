@@ -517,6 +517,38 @@ body.noteWritingLocked .mobileNav{visibility:hidden}
  .dailyCalendarTask{font-size:9px}
 }
 
+
+/* Countdown and refined light-mode surfaces for the revised plan */
+.countdownGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.countdownTile{min-width:0;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--solid);display:grid;gap:7px;box-shadow:2px 3px 0 var(--line)}
+.countdownTop{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:8px;letter-spacing:.08em;font-weight:900;color:var(--muted)}
+.countdownTop b{font-size:7px;padding:4px 6px;border-radius:99px;background:rgba(127,127,127,.12);color:var(--muted)}
+.countdownTile>strong{font-size:11px;line-height:1.3}
+.countdownValue{font-size:clamp(17px,2.4vw,24px);font-weight:900;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.countdownTile>small{font-size:9px;color:var(--muted)}
+.countdownTile.isActive{border-width:2px;background:linear-gradient(135deg,rgba(201,243,109,.18),transparent 75%),var(--solid);box-shadow:4px 4px 0 var(--line)}
+.countdownTile.isActive .countdownTop b{background:var(--accent);color:var(--accentInk)}
+.countdownTile.isUpcoming .countdownTop b{background:rgba(91,198,212,.17);color:var(--blue)}
+.countdownTile.isComplete{opacity:.65}
+:root:not(.dark){--bg:#f1f0e8;--surface:#fffdf8;--solid:#ffffff;--text:#171a17;--muted:#5b625a;--line:#22251f;--accent:#ffd93b;--accentInk:#171717;--blue:#176f83;--green:#356e35;--amber:#92580e;--red:#b22e45;--shadow:4px 5px 0 #20221d;--float:6px 7px 0 #20221d}
+:root:not(.dark) body{background-image:radial-gradient(ellipse at 8% -4%,rgba(201,243,109,.18),transparent 34%),radial-gradient(ellipse at 100% 24%,rgba(143,215,232,.15),transparent 30%),linear-gradient(145deg,transparent 30%,rgba(255,217,59,.08) 72%,transparent);background-color:var(--bg)}
+:root:not(.dark) .card,:root:not(.dark) .phaseBlock,:root:not(.dark) .countdownTile{color:var(--text)}
+:root:not(.dark) .phaseBlock{background-color:#fffefa}
+:root:not(.dark) .phaseOne{background-image:linear-gradient(135deg,rgba(172,219,92,.18),transparent 60%)}
+:root:not(.dark) .phaseTwo{background-image:linear-gradient(135deg,rgba(91,174,198,.16),transparent 60%)}
+:root:not(.dark) .phaseThree{background-image:linear-gradient(135deg,rgba(255,177,139,.18),transparent 60%)}
+:root:not(.dark) .phaseMission{background:#f5f6ec;border-color:#34382d}
+:root:not(.dark) .phasePart,:root:not(.dark) .cycleTable,:root:not(.dark) .planCountdownPanel,:root:not(.dark) .planSlots{background:#fffefa}
+:root:not(.dark) .priorityTile{background:#fffdf5}
+:root:not(.dark) .phaseTwoFocus div{background:#f7f8f2}
+:root:not(.dark) .dailyCalendarRow{background:#fffefa}
+:root:not(.dark) .dailyCalendarSlot.am{background:#f1f7df;border-color:#687c39}
+:root:not(.dark) .dailyCalendarSlot.pm{background:#edf6f8;border-color:#477681}
+:root:not(.dark) .dailyCalendarDate{color:#22251f}
+:root:not(.dark) .topbar{background:linear-gradient(to bottom,rgba(241,240,232,.97) 68%,rgba(241,240,232,0))}
+@media(max-width:720px){.countdownGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.countdownGrid{grid-template-columns:1fr}.countdownValue{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -603,157 +635,115 @@ body.noteWritingLocked .mobileNav{visibility:hidden}
 </section>
 <!-- PLAN -->
 <section class="view" id="plan">
-<div class="hero">
-  <div><div class="eyebrow">22 NOVEMBER 2026 – 22 FEBRUARY 2027</div><h1>The final plan.</h1><p class="lead">Three phases. Two fixed study slots. Finish content, practise properly, then enter the board exams without starting new chapters.</p></div>
-  <span class="pill green">Locked plan</span>
-</div>
+<div class="hero"><div><div class="eyebrow">27 NOVEMBER 2026 – 22 FEBRUARY 2027</div><h1>The final plan.</h1><p class="lead">A reset with more room for the important topics. Two fixed study slots, clear daily targets and live deadlines. No new chapters once Phase 3 begins.</p></div><span class="pill green">Updated · 26 Nov</span></div>
 <div class="planSlots card panel">
-  <div class="planSlot">
-    <div class="planSlotTime">6:00–7:00 AM</div>
-    <div><strong>Accountancy · every day</strong><p class="small">One full hour of numerical practice, working notes, checking and mistake correction. The Accountancy topics you supplied are preserved unchanged.</p></div>
-    <span class="pill amber">Daily</span>
-  </div>
-  <div class="planSlot">
-    <div class="planSlotTime">8:00–9:00 PM</div>
-    <div><strong>Rotating main subject</strong><p class="small">BST, Economics, English or Physical Education according to the date-wise plan below.</p></div>
-    <span class="pill green">Daily</span>
-  </div>
+ <div class="planSlot"><div class="planSlotTime">6:00–7:00 AM</div><div><strong>Accountancy · every study day</strong><p class="small">One complete hour: solve independently, show working, check the answer and record the exact mistake. Your ten priority topics remain unchanged.</p></div><span class="pill amber">Daily</span></div>
+ <div class="planSlot"><div class="planSlotTime">8:00–9:00 PM</div><div><strong>Rotating subject · date-wise target</strong><p class="small">BST and Economics receive detailed priority coverage, with English and PE kept in the rotation.</p></div><span class="pill green">Daily</span></div>
 </div>
-
+<div class="planCountdownPanel card panel">
+ <div class="cardHead"><div><div class="eyebrow">Live deadline tracker</div><h2>Time left in each block</h2><p class="small" id="planCountdownFocus">Countdowns use your device's local time.</p></div><span class="pill amber">Live</span></div>
+ <div class="countdownGrid" id="planCountdownGrid">
+  <div class="countdownTile" data-plan-countdown data-start="2026-11-27T06:00:00" data-end="2026-12-06T23:59:59"><div class="countdownTop"><span>PHASE 1 · PART 1</span><b data-countdown-state>UP NEXT</b></div><strong>Highest-priority topics</strong><div class="countdownValue" data-countdown-value>--d --h --m</div><small>Ends 6 December</small></div>
+  <div class="countdownTile" data-plan-countdown data-start="2026-12-07T06:00:00" data-end="2026-12-12T23:59:59"><div class="countdownTop"><span>PHASE 1 · PART 2</span><b data-countdown-state>UP NEXT</b></div><strong>Backlogs and remaining chapters</strong><div class="countdownValue" data-countdown-value>--d --h --m</div><small>Ends 12 December</small></div>
+  <div class="countdownTile" data-plan-countdown data-start="2026-12-13T06:00:00" data-end="2026-12-16T23:59:59"><div class="countdownTop"><span>PHASE 1 · PART 3</span><b data-countdown-state>UP NEXT</b></div><strong>Practice, PYQs and mistakes</strong><div class="countdownValue" data-countdown-value>--d --h --m</div><small>Ends 16 December</small></div>
+  <div class="countdownTile" data-plan-countdown data-start="2026-12-17T06:00:00" data-end="2026-12-21T23:59:59"><div class="countdownTop"><span>PHASE 1 · PART 4</span><b data-countdown-state>UP NEXT</b></div><strong>Mocks and review</strong><div class="countdownValue" data-countdown-value>--d --h --m</div><small>Phase 1 ends 21 December</small></div>
+  <div class="countdownTile" data-plan-countdown data-start="2026-12-22T06:00:00" data-end="2027-01-31T23:59:59"><div class="countdownTop"><span>PHASE 2</span><b data-countdown-state>UP NEXT</b></div><strong>Revision and practice</strong><div class="countdownValue" data-countdown-value>--d --h --m</div><small>Ends 31 January</small></div>
+  <div class="countdownTile" data-plan-countdown data-start="2027-02-01T06:00:00" data-end="2027-02-22T23:59:59"><div class="countdownTop"><span>PHASE 3</span><b data-countdown-state>UP NEXT</b></div><strong>Mocks and final revision</strong><div class="countdownValue" data-countdown-value>--d --h --m</div><small>Ends 22 February</small></div>
+ </div>
+</div>
 <div class="phaseBlock phaseOne">
-  <div class="phaseHeader"><div><div class="eyebrow">PHASE 1 · 24 DAYS</div><h2>Foundation & syllabus completion</h2><p class="small">22 November – 15 December 2026</p></div><span class="phaseNumber">01</span></div>
-  <div class="phaseMission">Mission: high-priority topics first, close backlogs, complete PYQs and review mistakes.</div>
-  <div class="phaseParts">
-    <details class="phasePart" open>
-      <summary><span class="phasePartLabel">PART 1 · 22–27 NOV</span><strong>Highest-priority topics</strong><span class="phasePartDays">6 days</span></summary>
-      <div class="phasePartBody">
-        <p class="small">The ten Accountancy topics below are exactly the user's supplied list; no topic has been renamed or removed. Work through them in the morning slot.</p>
-        <div class="topicListPlan">
-          <div><b>1.</b> P&amp;L Appropriation A/c + Guarantee of Profit</div>
-          <div><b>2.</b> Past Adjustments</div>
-          <div><b>3.</b> Goodwill Valuation (Super Profit / Capitalisation)</div>
-          <div><b>4.</b> Revaluation Account + Journal Entries</div>
-          <div><b>5.</b> Adjustment of Capital – Admission</div>
-          <div><b>6.</b> Adjustment of Capital – Retirement &amp; Death</div>
-          <div><b>7.</b> Retiring Partner's Loan A/c / Deceased Partner's Executor's A/c</div>
-          <div><b>8.</b> Forfeiture &amp; Reissue of Shares (Par, Premium, Pro-rata)</div>
-          <div><b>9.</b> Issue of Debentures (incl. Redemption at Premium, Vendors, Collateral)</div>
-          <div><b>10.</b> Common Size &amp; Comparative Statements</div>
-        </div>
-        <div class="priorityGrid">
-          <div class="priorityTile"><b>BST · Ch. 1–6</b><span>Foundational management concepts; definitions, features, importance, principles and functions. About 47 marks in the analysed sample.</span></div>
-          <div class="priorityTile"><b>BST · Ch. 9</b><span>Financial Management: objectives, financial decisions, capital structure, fixed and working capital.</span></div>
-          <div class="priorityTile"><b>BST · Ch. 11</b><span>Marketing Management: marketing mix, product, price, place, promotion, branding, packaging and labelling.</span></div>
-          <div class="priorityTile"><b>Economics · Macro</b><span>Income Determination (12 analysed marks) and National Income (10): AD / AS, equilibrium, MPC / MPS, multiplier, aggregates and numericals.</span></div>
-          <div class="priorityTile"><b>Economics · IED</b><span>Current Challenges (around 20 analysed marks): Human Capital Formation, Rural Development, Employment, Environment and Sustainable Development.</span></div>
-        </div>
-      </div>
-    </details>
-    <details class="phasePart">
-      <summary><span class="phasePartLabel">PART 2 · 28 NOV–3 DEC</span><strong>Backlogs and remaining chapters</strong><span class="phasePartDays">6 days</span></summary>
-      <div class="phasePartBody">
-        <ul class="planList">
-          <li><b>Accountancy, 6–7 AM:</b> Fundamentals / Change in PSR; Admission; Retirement / Death / Dissolution; Share Capital; Debentures; then AFS, Ratios and Cash Flow.</li>
-          <li><b>BST:</b> Chapters 2–8, then Chapter 10 Financial Markets and Chapter 12 Consumer Protection. Chapters 7–8 and 10 / 12 must not be omitted.</li>
-          <li><b>Economics:</b> Money and Banking; Government Budget; Balance of Payments; Economic Reforms; Comparative Development with Neighbours.</li>
-          <li><b>English + PE:</b> keep one short evening slot for reading / writing or PE definitions, procedures and high-priority units.</li>
-        </ul>
-      </div>
-    </details>
-    <details class="phasePart">
-      <summary><span class="phasePartLabel">PART 3 · 4–9 DEC</span><strong>Practice, PYQs and mistakes</strong><span class="phasePartDays">6 days</span></summary>
-      <div class="phasePartBody">
-        <ul class="planList">
-          <li><b>Accountancy:</b> topic-wise PYQs across partnership, shares, debentures and AFS; show complete working and formats.</li>
-          <li><b>BST:</b> case-based MCQs, NCERT keywords, 4 / 6-mark answers, especially Chapters 1–6, 9 and 11.</li>
-          <li><b>Economics:</b> Macro numericals and diagrams; IED application and case-based questions.</li>
-          <li><b>English / PE:</b> one timed writing or literature task; PE recall, procedures, diagrams and application questions.</li>
-          <li>Classify every error: concept, formula / format, calculation, missing keyword or time pressure. Redo the question without looking.</li>
-        </ul>
-      </div>
-    </details>
-    <details class="phasePart">
-      <summary><span class="phasePartLabel">PART 4 · 10–15 DEC</span><strong>Mock revision and review</strong><span class="phasePartDays">6 days</span></summary>
-      <div class="phasePartBody">
-        <ul class="planList">
-          <li><b>Accountancy:</b> timed Partnership, Admission / Retirement, Share Capital, Debentures and AFS tests; finish with a mixed test and correction.</li>
-          <li><b>BST:</b> sectional mock and case / long-answer correction.</li>
-          <li><b>Economics:</b> Macro and IED sectional mocks, including numerical and diagram correction.</li>
-          <li><b>English + PE:</b> timed sections, format / extract review and a weak-unit audit.</li>
-          <li><b>15 December checkpoint:</b> first pass complete, initial PYQs attempted, and a written list of weak chapters.</li>
-        </ul>
-      </div>
-    </details>
-  </div>
-  <p class="phaseFootnote">The BST / Economics chapter emphasis and mark estimates are from your uploaded SQP analysis. They are sample-paper observations, not guaranteed board-paper weightage. Do not skip syllabus chapters based on one sample.</p>
+ <div class="phaseHeader"><div><div class="eyebrow">PHASE 1 · 25 DAYS</div><h2>Priority first, then close the gaps</h2><p class="small">27 November – 21 December 2026</p></div><span class="phaseNumber">01</span></div>
+ <div class="phaseMission">Ten full days for the important topics, six days for backlogs, four days for PYQs and mistake repair, and five days for timed review. Start tomorrow; do not try to watch every lecture before attempting questions.</div>
+ <div class="phaseParts">
+  <details class="phasePart" open><summary><span class="phasePartLabel">PART 1 · 27 NOV–6 DEC</span><strong>Ten priority days</strong><span class="phasePartDays">10 days</span></summary><div class="phasePartBody">
+   <p class="small"><b>Accountancy · 6–7 AM:</b> one selected topic each morning. Your ten topic names are preserved exactly.</p>
+   <div class="topicListPlan">
+    <div><b>27 Nov · 1.</b> P&amp;L Appropriation A/c + Guarantee of Profit</div><div><b>28 Nov · 2.</b> Past Adjustments</div><div><b>29 Nov · 3.</b> Goodwill Valuation (Super Profit / Capitalisation)</div><div><b>30 Nov · 4.</b> Revaluation Account + Journal Entries</div><div><b>1 Dec · 5.</b> Adjustment of Capital – Admission</div><div><b>2 Dec · 6.</b> Adjustment of Capital – Retirement &amp; Death</div><div><b>3 Dec · 7.</b> Retiring Partner's Loan A/c / Deceased Partner's Executor's A/c</div><div><b>4 Dec · 8.</b> Forfeiture &amp; Reissue of Shares (Par, Premium, Pro-rata)</div><div><b>5 Dec · 9.</b> Issue of Debentures (incl. Redemption at Premium, Vendors, Collateral)</div><div><b>6 Dec · 10.</b> Common Size &amp; Comparative Statements</div>
+   </div>
+   <div class="priorityGrid" style="margin-top:10px">
+    <div class="priorityTile"><b>BST · Chapters 1–6</b><span>Highest-priority foundation cluster: definitions, features, importance, principles, functions and case-based identification. About 47 marks in the analysed sample, not a guaranteed board weight.</span></div>
+    <div class="priorityTile"><b>BST · Chapter 9</b><span>Financial Management: objectives, financial decisions, capital structure, fixed capital and working capital.</span></div>
+    <div class="priorityTile"><b>BST · Chapter 11</b><span>Marketing Management: 4 Ps, branding, packaging, labelling and customer support. Up to 11 marks in the analysed sample.</span></div>
+    <div class="priorityTile"><b>Economics · Macro</b><span>Income Determination (12 analysed marks) and National Income (10): AD / AS, equilibrium, MPC / MPS, multiplier, aggregates and numericals.</span></div>
+    <div class="priorityTile"><b>Economics · IED current challenges</b><span>Around 20 marks in the analysed sample: Human Capital Formation, Rural Development, Employment, Environment and Sustainable Development.</span></div>
+   </div>
+   <div class="eyebrow" style="margin-top:14px">Evening targets · 8–9 PM</div>
+   <ul class="planList">
+    <li><b>27 Nov · BST Ch. 1:</b> meaning, characteristics, objectives, importance, levels and functions; one definition and concept-identification cases.</li>
+    <li><b>28 Nov · Economics Income Determination:</b> AD / AS, equilibrium, consumption function, MPC / MPS, multiplier, excess / deficient demand; diagram and numerical.</li>
+    <li><b>29 Nov · BST Ch. 2–3:</b> Principles of Management and Business Environment; features, principles, dimensions, NCERT terms and examples.</li>
+    <li><b>30 Nov · Economics National Income:</b> three methods, aggregates, conversions, numericals and precautions.</li>
+    <li><b>1 Dec · BST Ch. 4–5:</b> Planning and Organising; steps / processes, types of plans, organisational structure, delegation and decentralisation.</li>
+    <li><b>2 Dec · Economics IED:</b> Human Capital Formation and Rural Development; education / health, rural credit, agricultural marketing and diversification.</li>
+    <li><b>3 Dec · BST Ch. 6:</b> Staffing process, recruitment, selection, training and development; sequence and case identification.</li>
+    <li><b>4 Dec · Economics IED:</b> Employment, Environment and Sustainable Development; employment types, informalisation / jobless growth and sustainability strategies.</li>
+    <li><b>5 Dec · BST Ch. 9:</b> objectives, investment / financing / dividend decisions, capital structure and fixed / working capital factors.</li>
+    <li><b>6 Dec · BST Ch. 11:</b> 4 Ps, branding, packaging, labelling and customer support; identify marketing concepts in caselets.</li>
+   </ul>
+  </div></details>
+  <details class="phasePart"><summary><span class="phasePartLabel">PART 2 · 7–12 DEC</span><strong>Backlogs and remaining chapters</strong><span class="phasePartDays">6 days</span></summary><div class="phasePartBody">
+   <p class="small"><b>Accountancy · 6–7 AM:</b> finish any remaining core chapter work, then complete-format backlog questions.</p>
+   <ul class="planList"><li><b>7 Dec:</b> Fundamentals of Partnership and Change in Profit-Sharing Ratio — adjustments, sacrifice / gain and working notes.</li><li><b>8 Dec:</b> Admission, Retirement and Death — goodwill, revaluation, capital accounts and Executor's Account.</li><li><b>9 Dec:</b> Dissolution — Realisation Account, journal entries, expenses and creditors.</li><li><b>10 Dec:</b> Share Capital — issue, application, allotment, calls, oversubscription and pro-rata.</li><li><b>11 Dec:</b> Debentures — issue entries, redemption premium, vendors and collateral security.</li><li><b>12 Dec:</b> AFS — Ratios, Cash Flow and any unfinished financial-statement chapter.</li></ul>
+   <div class="divider"></div><p class="small"><b>BST + Economics · 8–9 PM:</b></p>
+   <ul class="planList"><li><b>7 Dec · Economics:</b> Money and Banking — credit creation, central-bank functions, credit control and monetary policy.</li><li><b>8 Dec · BST:</b> Chapters 7–8 — Directing and Controlling; elements, process, relationship with planning and case application.</li><li><b>9 Dec · Economics:</b> Government Budget — receipts, expenditure and revenue / fiscal / primary deficits.</li><li><b>10 Dec · BST:</b> Chapter 10 Financial Markets — market types, instruments, functions and SEBI.</li><li><b>11 Dec · Economics:</b> Balance of Payments — current / capital accounts, autonomous / accommodating transactions and exchange-rate concepts.</li><li><b>12 Dec · Economics:</b> IED — Development Experience and Economic Reforms; Comparative Development with Neighbours.</li></ul>
+  </div></details>
+  <details class="phasePart"><summary><span class="phasePartLabel">PART 3 · 13–16 DEC</span><strong>Practice, PYQs and mistake repair</strong><span class="phasePartDays">4 days</span></summary><div class="phasePartBody">
+   <ul class="planList"><li><b>13 Dec · BST:</b> case-based MCQs and PYQs, especially Chapters 1–6, 9 and 11. The analysed sample had about 11 case-based MCQs out of 20.</li><li><b>14 Dec · Economics Macro:</b> Income Determination and National Income PYQs; numericals, diagrams and 3 / 4 / 6-mark explanations.</li><li><b>15 Dec · BST:</b> 4 / 6-mark PYQs across Chapters 1–12, prioritising Financial Management and Marketing; distinct NCERT value points.</li><li><b>16 Dec · Economics IED:</b> Current Challenges, Reforms and Comparative Development PYQs; case interpretation and application.</li><li>Classify mistakes as concept, formula / format, calculation, missing keyword or time pressure. Redo without looking.</li></ul>
+   <div class="note" style="margin-top:10px">Practice answer length without padding: BST analysis suggests 3 marks about 50–75 words, 4 marks about 150 words and 6 marks about 200 words. Economics analysis suggests 3 marks 60–80 words, 4 marks 80–100 words and 6 marks 100–150 words. These are practice guides, not rigid CBSE rules.</div>
+  </div></details>
+  <details class="phasePart"><summary><span class="phasePartLabel">PART 4 · 17–21 DEC</span><strong>Mocks, review and phase audit</strong><span class="phasePartDays">5 days</span></summary><div class="phasePartBody">
+   <ul class="planList"><li><b>17 Dec · BST:</b> timed sectional set with case-based MCQs and 3 / 4 / 6-mark answers; mark missing keywords and value points.</li><li><b>18 Dec · Economics Macro:</b> timed mixed set from Income Determination, National Income, Money and Banking, Budget and BOP; correct calculations and diagrams.</li><li><b>19 Dec · English:</b> timed reading, writing and literature practice; correct format, content and textual evidence.</li><li><b>20 Dec · PE:</b> Biomechanics, Training and Test &amp; Measurement; definitions, procedures, diagrams and applications, plus quick recall of other units.</li><li><b>21 Dec · review:</b> 30-minute BST and 30-minute Economics error-bank retest; list the three weakest chapters in each subject.</li></ul>
+  </div></details>
+ </div>
+ <p class="phaseFootnote">Priority and marks estimates come from your uploaded SQP analysis. They describe the reviewed sample, not guaranteed board-paper weightage. Do not skip any syllabus chapter because of one sample.</p>
 </div>
-
 <div class="phaseBlock phaseTwo">
-  <div class="phaseHeader"><div><div class="eyebrow">PHASE 2 · 47 DAYS</div><h2>Revision and practice</h2><p class="small">16 December 2026 – 31 January 2027</p></div><span class="phaseNumber">02</span></div>
-  <div class="phaseMission">Mission: finish any first-time learning by 5 January; from 6 January onward, revision, PYQs, timed sections and correction only.</div>
-  <div class="cycleTable">
-    <div class="cycleRow cycleHead"><span>Dates</span><span>6–7 AM · Accountancy</span><span>8–9 PM · Main focus</span></div>
-    <div class="cycleRow"><b>16–22 Dec</b><span>Partnership deep practice: P&amp;L, adjustments, goodwill, PSR, admission, retirement and dissolution.</span><span>BST Chapters 1–8; Macro foundations; English / PE first-pass gaps.</span></div>
-    <div class="cycleRow"><b>23–29 Dec</b><span>Share Capital and Debentures: issue, pro-rata, forfeiture, reissue, redemption, vendors and collateral.</span><span>BST Chapters 9 and 11 priority; also Chapters 7–8 and 10 / 12. Economics IED priorities and neighbours.</span></div>
-    <div class="cycleRow"><b>30 Dec–5 Jan</b><span>Comparative / Common-size, Ratios, Cash Flow and full Accountancy coverage audit.</span><span>Close IED, English literature / writing and all PE theory units. 5 Jan is the hard content-closure deadline.</span></div>
-    <div class="cycleRow"><b>6–12 Jan</b><span>Revision cycle 1: closed-book recall, chapter tests and working-note accuracy.</span><span>First full revision of all five subjects; NCERT keywords, diagrams, formulas and formats.</span></div>
-    <div class="cycleRow"><b>13–19 Jan</b><span>PYQs, 6-mark questions, timed numericals and mistake-bank retests.</span><span>BST case application; Economics 4 / 6-mark answers; English extracts / writing; PE case questions.</span></div>
-    <div class="cycleRow"><b>20–26 Jan</b><span>Timed Accountancy sections, mock corrections and weak-topic repair.</span><span>Timed subject sections for BST, Economics, English and PE; mark and correct every attempt.</span></div>
-    <div class="cycleRow"><b>27–31 Jan</b><span>Mixed Accountancy mock sections, formats, formulas and repeated-error repair.</span><span>Mixed mocks, weekly audit and final weak-area list. No content should remain untaught.</span></div>
-  </div>
-  <div class="phaseTwoFocus">
-    <div><b>BST priorities from your analysis</b><span>Chapters 1–6 foundations; Chapter 9 Financial Management; Chapter 11 Marketing Management. Chapters 7–8 and 10 / 12 remain in the revision cycle. Practise case-based MCQs and distinct 4 / 6-mark value points.</span></div>
-    <div><b>Economics priorities from your analysis</b><span>Macro: Income Determination, National Income, Money and Banking, Government Budget and BOP. IED: Current Challenges, Reforms, Development Experience and Comparative Development with Neighbours.</span></div>
-  </div>
+ <div class="phaseHeader"><div><div class="eyebrow">PHASE 2 · 41 DAYS</div><h2>Revision and practice</h2><p class="small">22 December 2026 – 31 January 2027</p></div><span class="phaseNumber">02</span></div>
+ <div class="phaseMission">Finish all first-time learning by 5 January. From 6 January onward, no new chapters: closed-book recall, PYQs, timed sections, mistake-bank retests and mock correction.</div>
+ <div class="cycleTable">
+  <div class="cycleRow cycleHead"><span>Dates</span><span>6–7 AM · Accountancy</span><span>8–9 PM · Main focus</span></div>
+  <div class="cycleRow"><b>22–28 Dec</b><span>Continue your existing daily Accountancy sequence: partnership, share capital, debentures, AFS, ratios and cash flow; show full workings.</span><span>BST Ch. 1–6 and Economics Macro first revision. English / PE stay in the weekly rotation.</span></div>
+  <div class="cycleRow"><b>29 Dec–5 Jan</b><span>Accountancy mixed chapter practice and full-format questions; keep the daily hour.</span><span>Close BST Ch. 7–8 and 10 / 12; revise Ch. 9 / 11. Finish IED current challenges, reforms and neighbours. 5 Jan is the content-closure deadline.</span></div>
+  <div class="cycleRow"><b>6–12 Jan</b><span>Second retrieval pass: closed-book formats, chapter tests, numerical accuracy and working notes.</span><span>BST Ch. 1–12 recall; Economics full Macro + IED sweep. Repair definitions, diagrams, formulas and NCERT keywords.</span></div>
+  <div class="cycleRow"><b>13–19 Jan</b><span>Accountancy PYQs, 6-mark questions, timed numericals and mistake-bank retests.</span><span>BST case-based MCQs and 4 / 6-mark answers; Economics Macro numericals / diagrams and IED 4 / 6-mark application.</span></div>
+  <div class="cycleRow"><b>20–26 Jan</b><span>Timed Accountancy sections and correction; retest weakest topics without solutions.</span><span>Timed BST and Economics sections; English writing / literature and PE theory sections; mark and correct every attempt.</span></div>
+  <div class="cycleRow"><b>27–31 Jan</b><span>Mixed Accountancy mock sections, formulas, formats and repeated-error repair.</span><span>BST full-syllabus retrieval and mock correction; Economics Macro / IED mixed mocks, diagram and numerical correction.</span></div>
+ </div>
+ <div class="phaseTwoFocus">
+  <div><b>BST · detailed board targets</b><span>Ch. 1–6 form the largest cluster in the analysed sample (about 47 marks): definitions, features, importance, principles / functions and case identification. Ch. 9 Financial Management: objectives, decisions, capital structure, fixed / working capital. Ch. 11 Marketing: 4 Ps, branding, packaging, labelling. Also prepare Ch. 7–8, 10 and 12; analysed groupings were Ch. 1–3: 16, Ch. 4–5: 14, Ch. 6–8: 20, Ch. 9–10: 15 and Ch. 11–12: 15 marks.</span></div>
+  <div><b>Economics · detailed board targets</b><span>Macro: Income Determination (12 analysed marks), National Income (10), Money and Banking (6), Government Budget (6), BOP (6). IED: Current Challenges (around 20), Development Experience / Economic Reforms (around 12), Comparative Development with Neighbours (around 8). Practise 4 / 6-mark answers, diagrams, numericals and case applications.</span></div>
+ </div>
+ <p class="phaseFootnote">All chapter-wise marks are observations from the reviewed sample paper, not guarantees. Use the complete syllabus and NCERT.</p>
 </div>
-
 <div class="phaseBlock phaseThree">
-  <div class="phaseHeader"><div><div class="eyebrow">PHASE 3 · 22 DAYS</div><h2>Mock papers and final revision</h2><p class="small">1–22 February 2027</p></div><span class="phaseNumber">03</span></div>
-  <div class="phaseMission">No new chapters. Only timed mock papers / sections, marking-scheme correction, weak-area repair, formulas, formats and recall.</div>
-  <div class="cycleTable">
-    <div class="cycleRow cycleHead"><span>Dates</span><span>6–7 AM</span><span>8–9 PM</span></div>
-    <div class="cycleRow"><b>1–7 Feb</b><span>Accountancy mock cycle 1: partnership, companies, AFS, timed mixed questions and correction.</span><span>First mock cycle across BST, Economics, English and PE; mark every paper / section and classify errors.</span></div>
-    <div class="cycleRow"><b>8–14 Feb</b><span>Accountancy mock cycle 2: full-format questions, 6-mark working, company accounts and mistake-bank retest.</span><span>Second mock cycle across all subjects; speed, accuracy and correction. No fresh content.</span></div>
-    <div class="cycleRow"><b>15–17 Feb</b><span>Light Accountancy practice and formula / format recall.</span><span>PE final review: all 10 units, definitions, procedures, diagrams, biomechanics and training.</span></div>
-    <div class="cycleRow"><b>18 Feb</b><span>Physical Education board exam. No compulsory study block afterwards.</span><span>Rest, then prepare for the next paper.</span></div>
-    <div class="cycleRow"><b>19–22 Feb</b><span>Accountancy final revision: Partnership, Share Capital, Debentures, AFS, Ratios, Cash Flow and error bank.</span><span>Short Accountancy review only; no new chapters. Prepare calmly for the 23 February paper.</span></div>
-  </div>
-  <p class="phaseFootnote">Your Phase 3 ends on 22 February as requested. The later board papers remain in the official exam list; after 22 February, continue the same no-new-chapters rule in the gap before each remaining paper.</p>
+ <div class="phaseHeader"><div><div class="eyebrow">PHASE 3 · 22 DAYS</div><h2>Mock papers and final revision</h2><p class="small">1–22 February 2027</p></div><span class="phaseNumber">03</span></div>
+ <div class="phaseMission">No new chapters. Only timed mock papers / sections, marking-scheme correction, weak-area repair, formulas, formats and active recall.</div>
+ <div class="cycleTable">
+  <div class="cycleRow cycleHead"><span>Dates</span><span>6–7 AM</span><span>8–9 PM</span></div>
+  <div class="cycleRow"><b>1–7 Feb</b><span>Accountancy mock cycle 1: partnership, companies, AFS, timed mixed questions and correction.</span><span>First timed mock cycle across BST, Economics, English and PE; mark every section and classify errors.</span></div>
+  <div class="cycleRow"><b>8–14 Feb</b><span>Accountancy mock cycle 2: full-format questions, 6-mark working, company accounts and mistake-bank retest.</span><span>Second mock cycle across all subjects; speed, accuracy and correction. No fresh content.</span></div>
+  <div class="cycleRow"><b>15–17 Feb</b><span>Light Accountancy practice and formula / format recall.</span><span>PE final review: all 10 units, definitions, procedures, diagrams, Biomechanics and Training.</span></div>
+  <div class="cycleRow"><b>18 Feb</b><span>Physical Education board exam. No compulsory study block afterwards.</span><span>Rest, then prepare for the next paper.</span></div>
+  <div class="cycleRow"><b>19–22 Feb</b><span>Accountancy final revision: Partnership, Share Capital, Debentures, AFS, Ratios, Cash Flow and error bank.</span><span>Short Accountancy review only; no new chapters. Prepare for the 23 February paper.</span></div>
+ </div>
+ <p class="phaseFootnote">After 22 February, keep the same no-new-chapters rule through the remaining board papers: English 5 March, Economics 16 March and Business Studies 1 April.</p>
 </div>
-
 <div class="planGrid">
-  <div class="card panel">
-    <div class="cardHead"><div><div class="eyebrow">Date-wise schedule · both fixed slots</div><h2>Every study day</h2><p class="small">The morning Accountancy task and evening subject are scheduled separately for every date. Tick each block independently.</p></div><span class="pill" id="calendarCount">0 / 185 blocks</span></div>
-    <div class="progress"><div id="calendarBar"></div></div>
-    <div class="dailyCalendarHead"><span>Date</span><span>6–7 AM · Accountancy</span><span>8–9 PM · Main subject</span></div>
-    <div class="calendar" id="calendarList" style="margin-top:8px"></div>
-  </div>
-  <div class="stack">
-    <div class="card panel">
-      <div class="eyebrow">Every date · 6–7 AM</div><h2 style="margin-top:6px">Accountancy is scheduled daily</h2>
-      <p class="small" id="eveningToday">Today's Accountancy practice target will appear here.</p>
-      <p class="small" style="margin-top:9px">The morning block is shown alongside the 8–9 PM subject on every date in the calendar. Tick the two blocks separately; completing an evening chapter never cancels Accountancy practice.</p>
-      <details style="margin-top:12px"><summary class="small" style="font-weight:750">View next 14 Accountancy tasks</summary><div class="stack" id="eveningSchedule" style="margin-top:10px"></div></details>
-    </div>
-    <div class="card panel">
-      <div class="eyebrow">Accountancy Part B</div><h2 style="margin-top:6px">Choose your option</h2>
-      <label class="label" for="partB">School option</label>
-      <select class="field" id="partB"><option value="AFS">Analysis of Financial Statements</option><option value="CA">Computerised Accounting</option><option value="unknown">Not confirmed yet</option></select>
-      <p class="small" id="partBNote" style="margin-top:8px">AFS: Financial Statements, Ratios, Cash Flow and Tools of Analysis.</p>
-    </div>
-    <div class="card panel">
-      <div class="eyebrow">Board examination dates</div><h2 style="margin-top:6px">Your exam sequence</h2>
-      <div class="examList" id="examList" style="margin-top:10px"></div>
-      <p class="small" style="margin-top:9px"><a href="https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf" rel="noopener" target="_blank">Official CBSE datesheet PDF ↗</a></p>
-    </div>
-  </div>
+ <div class="card panel">
+  <div class="cardHead"><div><div class="eyebrow">Date-wise schedule · both fixed slots</div><h2>Every study day</h2><p class="small">Each date has a separate 6–7 AM Accountancy task and 8–9 PM main-subject target. Tick them independently.</p></div><span class="pill" id="calendarCount">0 blocks</span></div>
+  <div class="progress"><div id="calendarBar"></div></div>
+  <div class="dailyCalendarHead"><span>Date</span><span>6–7 AM · Accountancy</span><span>8–9 PM · Main subject</span></div>
+  <div class="calendar" id="calendarList" style="margin-top:8px"></div>
+ </div>
+ <div class="stack">
+  <div class="card panel"><div class="eyebrow">Every date · 6–7 AM</div><h2 style="margin-top:6px">Accountancy is scheduled daily</h2><p class="small" id="eveningToday">Today's Accountancy practice target will appear here.</p><p class="small" style="margin-top:9px">The morning block appears beside the evening target on every date. Mark the two sessions separately.</p><details style="margin-top:12px"><summary class="small" style="font-weight:750">View next 14 Accountancy tasks</summary><div class="stack" id="eveningSchedule" style="margin-top:10px"></div></details></div>
+  <div class="card panel"><div class="eyebrow">Accountancy Part B</div><h2 style="margin-top:6px">Choose your option</h2><label class="label" for="partB">School option</label><select class="field" id="partB"><option value="AFS">Analysis of Financial Statements</option><option value="CA">Computerised Accounting</option><option value="unknown">Not confirmed yet</option></select><p class="small" id="partBNote" style="margin-top:8px">AFS: Financial Statements, Ratios, Cash Flow and Tools of Analysis.</p></div>
+  <div class="card panel"><div class="eyebrow">Board examination dates</div><h2 style="margin-top:6px">Your exam sequence</h2><div class="examList" id="examList" style="margin-top:10px"></div><p class="small" style="margin-top:9px"><a href="https://www.cbse.gov.in/cbsenew/documents/Datesheet_ClassX%20_XII_2027_Main_06112026.pdf" rel="noopener" target="_blank">Official CBSE datesheet PDF ↗</a></p></div>
+ </div>
 </div>
-<div class="card panel" style="margin-top:13px">
-  <div class="cardHead"><div><div class="eyebrow">Syllabus mastery</div><h2>Chapter tracker</h2><p class="small">A chapter is complete after learning, closed-book recall and question practice.</p></div><span class="pill green" id="syllabusTotal">0 complete</span></div>
-  <div class="progress"><div id="syllabusBar"></div></div>
-  <div id="syllabusGroups" style="margin-top:10px"></div>
-</div>
+<div class="card panel" style="margin-top:13px"><div class="cardHead"><div><div class="eyebrow">Syllabus mastery</div><h2>Chapter tracker</h2><p class="small">A chapter is complete after learning, closed-book recall and question practice.</p></div><span class="pill green" id="syllabusTotal">0 complete</span></div><div class="progress"><div id="syllabusBar"></div></div><div id="syllabusGroups" style="margin-top:10px"></div></div>
 </section>
+<!-- STUDY -->
 <!-- STUDY -->
 <section class="view" id="study">
 <div class="hero"><div><div class="eyebrow">FOCUSED STUDY SPACE</div><h1>Watch. Note. Recall.</h1><p class="lead">One lecture, simple notes, quick recall and daily Accountancy calculations.</p></div><span class="pill green" id="studyDayBadge">Today's task</span></div>
@@ -1057,127 +1047,127 @@ const morning=[
  [
   "2026-11-27",
   "Accountancy",
-  "Accounting for Debentures · Issue of Debentures (incl. Redemption at Premium, Vendors, Collateral); Financial Statements of a Company · Common Size & Comparative Statements"
+  "Priority 1/10 · P&L Appropriation A/c + Guarantee of Profit"
  ],
  [
   "2026-11-28",
   "Accountancy",
-  "Fundamentals of Partnership + Change in Profit Sharing Ratio · complete-format numerical practice"
+  "Priority 2/10 · Past Adjustments"
  ],
  [
   "2026-11-29",
   "Accountancy",
-  "Admission of a Partner · goodwill, revaluation, reserves and adjusted capital"
+  "Priority 3/10 · Goodwill Valuation (Super Profit / Capitalisation)"
  ],
  [
   "2026-11-30",
   "Accountancy",
-  "Retirement and Death + Dissolution · executor, loan, realisation and journal entries"
+  "Priority 4/10 · Revaluation Account + Journal Entries"
  ],
  [
   "2026-12-01",
   "Accountancy",
-  "Accounting for Share Capital · issue, pro-rata, forfeiture and reissue"
+  "Priority 5/10 · Adjustment of Capital – Admission"
  ],
  [
   "2026-12-02",
   "Accountancy",
-  "Accounting for Debentures · issue, redemption premium, vendor and collateral entries"
+  "Priority 6/10 · Adjustment of Capital – Retirement & Death"
  ],
  [
   "2026-12-03",
   "Accountancy",
-  "Financial Statements of a Company · Comparative / Common-size Statements, Ratios and Cash Flow"
+  "Priority 7/10 · Retiring Partner's Loan A/c / Deceased Partner's Executor's A/c"
  ],
  [
   "2026-12-04",
   "Accountancy",
-  "P&L Appropriation A/c + Guarantee of Profit + Past Adjustments · PYQs"
+  "Priority 8/10 · Forfeiture & Reissue of Shares (Par, Premium, Pro-rata)"
  ],
  [
   "2026-12-05",
   "Accountancy",
-  "Goodwill Valuation + Revaluation Account · PYQs and journal entries"
+  "Priority 9/10 · Issue of Debentures (incl. Redemption at Premium, Vendors, Collateral)"
  ],
  [
   "2026-12-06",
   "Accountancy",
-  "Admission, Capital Adjustment, Retirement and Death · PYQs"
+  "Priority 10/10 · Common Size & Comparative Statements"
  ],
  [
   "2026-12-07",
   "Accountancy",
-  "Forfeiture & Reissue of Shares · par, premium and pro-rata PYQs"
+  "Backlog · Fundamentals of Partnership and Change in Profit-Sharing Ratio: adjustments, sacrifice / gain and working notes"
  ],
  [
   "2026-12-08",
   "Accountancy",
-  "Debentures + Common-size / Comparative Statements · PYQs"
+  "Backlog · Admission, Retirement and Death: goodwill, revaluation, capital accounts and Executor's Account"
  ],
  [
   "2026-12-09",
   "Accountancy",
-  "Mixed Accountancy PYQs · timed set, correction and mistake log"
+  "Backlog · Dissolution: Realisation Account, journal entries, expenses and creditors"
  ],
  [
   "2026-12-10",
   "Accountancy",
-  "Partnership · timed test and full working correction"
+  "Backlog · Share Capital: issue, application, allotment, calls, oversubscription and pro-rata"
  ],
  [
   "2026-12-11",
   "Accountancy",
-  "Admission + Retirement / Death · timed test and review"
+  "Backlog · Debentures: issue entries, redemption premium, vendors and collateral security"
  ],
  [
   "2026-12-12",
   "Accountancy",
-  "Share Capital · timed issue / forfeiture / reissue test"
+  "Backlog · AFS: Ratios, Cash Flow and any unfinished financial-statement chapter"
  ],
  [
   "2026-12-13",
   "Accountancy",
-  "Debentures · timed journal and redemption test"
+  "PYQs · Fundamentals, P&L Appropriation, Guarantee, Past Adjustments and Goodwill"
  ],
  [
   "2026-12-14",
   "Accountancy",
-  "AFS · Comparative / Common-size, Ratios and Cash Flow review"
+  "PYQs · Revaluation, Admission, Retirement, Death and Dissolution"
  ],
  [
   "2026-12-15",
   "Accountancy",
-  "Mixed Accountancy mock · correction and Phase 1 audit"
+  "PYQs · Share Capital and Debentures: complete journal entries and working notes"
  ],
  [
   "2026-12-16",
   "Accountancy",
-  "Fundamentals of Partnership · P&L Appropriation, Guarantee and Past Adjustments"
+  "PYQs · Common-size / Comparative Statements, Ratios and Cash Flow; mixed timed set"
  ],
  [
   "2026-12-17",
   "Accountancy",
-  "Goodwill + Change in Profit Sharing Ratio · valuation, sacrifice / gain and revaluation"
+  "Timed practice · Partnership: one 6-mark question plus a mixed adjustment set"
  ],
  [
   "2026-12-18",
   "Accountancy",
-  "Admission of a Partner · goodwill, revaluation, reserves and capital adjustment"
+  "Timed practice · Share Capital and Debentures: full-format journal questions"
  ],
  [
   "2026-12-19",
   "Accountancy",
-  "Retirement and Death · gaining ratio, loan and Executor’s Account"
+  "Timed practice · Retirement / Death / Dissolution and partner accounts"
  ],
  [
   "2026-12-20",
   "Accountancy",
-  "Dissolution · Realisation Account and journal entries"
+  "Timed practice · AFS, Ratios and Cash Flow; correct every working step"
  ],
  [
   "2026-12-21",
   "Accountancy",
-  "Partnership · mixed 3 / 4 / 6-mark numerical set and correction"
+  "Phase 1 review · 60-minute mixed test, correct mistakes and list the weakest three topics"
  ],
  [
   "2026-12-22",
@@ -1523,333 +1513,333 @@ const evenings=[
  ],
  [
   "2026-11-27",
-  "Economics",
-  "IED · Current Challenges: Human Capital Formation, Rural Development, Employment, Environment and Sustainable Development."
+  "Business Studies",
+  "Ch. 1 · Nature and Significance of Management — meaning, characteristics, objectives, importance, levels and functions; write one clear definition and identify concepts in short cases."
  ],
  [
   "2026-11-28",
-  "Business Studies",
-  "Ch. 2 · Principles of Management · plus Chapter 3 Business Environment; NCERT terms and examples."
+  "Economics",
+  "Income Determination — AD / AS, equilibrium, consumption function, MPC / MPS, multiplier, excess and deficient demand; draw diagrams and solve one numerical."
  ],
  [
   "2026-11-29",
-  "Economics",
-  "Money and Banking · money creation, central bank functions, credit control and monetary policy."
+  "Business Studies",
+  "Ch. 2 · Principles of Management + Ch. 3 · Business Environment — definitions, features, principles, dimensions and NCERT examples; identify concepts in cases."
  ],
  [
   "2026-11-30",
-  "Business Studies",
-  "Ch. 4 · Planning · plus Organising and Staffing; steps, structure and application."
+  "Economics",
+  "National Income — value-added, income and expenditure methods; aggregates, conversions, numericals and precautions. Solve one full numerical with working."
  ],
  [
   "2026-12-01",
-  "Economics",
-  "Government Budget · receipts / expenditure classification, deficits and interpretation."
+  "Business Studies",
+  "Ch. 4 · Planning + Ch. 5 · Organising — features, importance, steps / process, types of plans, organisational structure, delegation and decentralisation."
  ],
  [
   "2026-12-02",
-  "Business Studies",
-  "Ch. 7 · Directing · plus Controlling; features, processes, elements and case application."
+  "Economics",
+  "IED · Human Capital Formation + Rural Development — role of education and health, sources of human-capital formation, rural credit, agricultural marketing and diversification."
  ],
  [
   "2026-12-03",
-  "Economics",
-  "Balance of Payments · current / capital account, autonomous / accommodating transactions and exchange-rate ideas."
+  "Business Studies",
+  "Ch. 6 · Staffing — staffing process, recruitment, selection, training and development; learn the sequence and practise case identification."
  ],
  [
   "2026-12-04",
-  "Business Studies",
-  "Ch. 1 · Nature and Significance of Management · Chapters 1–6 foundations: definitions, features, importance, principles, functions and case-based identification."
+  "Economics",
+  "IED · Employment + Environment and Sustainable Development — employment types, informalisation / jobless growth, rural employment and sustainability strategies."
  ],
  [
   "2026-12-05",
-  "Economics",
-  "Income Determination · AD / AS, equilibrium, consumption function, MPC / MPS, multiplier, excess and deficient demand."
+  "Business Studies",
+  "Ch. 9 · Financial Management — objectives, investment / financing / dividend decisions, capital structure, fixed capital and working capital factors."
  ],
  [
   "2026-12-06",
-  "English Core",
-  "Reading comprehension and writing formats · one timed task and correction."
+  "Business Studies",
+  "Ch. 11 · Marketing Management — marketing mix (product, price, place, promotion), branding, packaging, labelling and customer support; identify the 4 Ps in caselets."
  ],
  [
   "2026-12-07",
-  "Business Studies",
-  "Ch. 9 · Financial Management · plus Ch. 11 Marketing Management case studies and application."
+  "Economics",
+  "Money and Banking — money / credit creation, central-bank functions, quantitative and qualitative credit control, monetary policy; connect credit control to Income Determination."
  ],
  [
   "2026-12-08",
-  "Economics",
-  "IED · Economic Reforms / Development Experience and Comparative Development with Neighbours."
+  "Business Studies",
+  "Ch. 7 · Directing + Ch. 8 · Controlling — elements of directing, communication / motivation / leadership, controlling process and relationship with planning; case-based identification."
  ],
  [
   "2026-12-09",
-  "Physical Education",
-  "High-priority recall · Biomechanics, Training, Test and Measurement; definitions and application questions."
+  "Economics",
+  "Government Budget — revenue and capital receipts / expenditure, revenue deficit, fiscal deficit and primary deficit; classify transactions and interpret deficits."
  ],
  [
   "2026-12-10",
   "Business Studies",
-  "Ch. 1 · Nature and Significance of Management · Chapters 1–6 foundations: definitions, features, importance, principles, functions and case-based identification."
+  "Ch. 10 · Financial Markets — money vs capital market, primary vs secondary market, instruments, functions and SEBI; practise distinctions and cases."
  ],
  [
   "2026-12-11",
   "Economics",
-  "Income Determination · AD / AS, equilibrium, consumption function, MPC / MPS, multiplier, excess and deficient demand."
+  "Balance of Payments — current and capital accounts, autonomous and accommodating transactions, balance / deficit and exchange-rate concepts; classify transactions."
  ],
  [
   "2026-12-12",
-  "Business Studies",
-  "Ch. 9 · Financial Management · plus Ch. 11 Marketing; sectional test and case correction."
+  "Economics",
+  "IED · Development Experience and Economic Reforms + Comparative Development with Neighbours — 1991 reforms, policy changes and comparison framework; build an NCERT comparison table."
  ],
  [
   "2026-12-13",
-  "English Core",
-  "Literature extracts, central themes and one timed writing task."
+  "Business Studies",
+  "PYQs · case-based MCQs (especially Chapters 1–6, 9 and 11), NCERT keyword identification and short answers. The analysed SQP had about 11 of 20 MCQs case-based."
  ],
  [
   "2026-12-14",
   "Economics",
-  "IED application · Current Challenges, reforms, comparative development and case-based answers."
+  "Macro PYQs · Income Determination and National Income: numericals, diagrams, 3 / 4 / 6-mark explanations and case-based application. Review every step and unit."
  ],
  [
   "2026-12-15",
-  "Physical Education",
-  "Sectional mock, quick recall and Phase 1 review; identify weak units."
+  "Business Studies",
+  "PYQs · 4- and 6-mark answers across Chapters 1–12, prioritising Financial Management and Marketing; distinct NCERT value points, no padding."
  ],
  [
   "2026-12-16",
-  "English",
-  "English Core · close remaining Flamingo / Vistas first reading, themes, character context and extracts."
+  "Economics",
+  "IED PYQs · Current Challenges, Reforms and Comparative Development; case interpretation and application; link monetary policy / credit control to Income Determination."
  ],
  [
   "2026-12-17",
-  "Physical Education",
-  "Physical Education · complete remaining theory units; focus Biomechanics, Training and Test & Measurement."
+  "Business Studies",
+  "Timed sectional test · case-based MCQs and 3 / 4 / 6-mark questions; mark with the scheme and list missing keywords / value points."
  ],
  [
   "2026-12-18",
-  "Business Studies",
-  "Business Studies · Chapter 9 Financial Management; objectives, decisions, capital structure and working capital."
+  "Economics",
+  "Timed Macro sectional set · Income Determination, National Income, Money and Banking, Budget and BOP; correct diagrams, formulas and numerical working."
  ],
  [
   "2026-12-19",
-  "Economics",
-  "Economics · Money and Banking, Government Budget and Balance of Payments."
+  "English Core",
+  "Timed practice · one reading task, one writing task and one literature answer; correct format, content and textual evidence."
  ],
  [
   "2026-12-20",
-  "English",
-  "English Core · weekly literature, extract and writing review; redo one weak answer."
+  "Physical Education",
+  "High-priority review · Biomechanics, Training, Test and Measurement; definitions, procedures, diagrams and application. Briefly retrieve other units."
  ],
  [
   "2026-12-21",
   "Business Studies",
-  "Business Studies · Chapters 1–6 foundations; NCERT keywords and case-based MCQs."
+  "Phase 1 review · 30-minute BST error-bank retest + 30-minute Economics IED weak-point recall; list the three weakest chapters in each."
  ],
  [
   "2026-12-22",
-  "Economics",
-  "Economics · Macro: Income Determination and National Income; AD / AS, multiplier, aggregates and numericals."
+  "Business Studies",
+  "Revision 1 · Chapters 1–3: blind recall of definitions, features, importance, principles, functions and Business Environment; case-based identification."
  ],
  [
   "2026-12-23",
-  "English",
-  "English Core · close remaining Flamingo / Vistas first reading, themes, character context and extracts."
+  "Economics",
+  "Revision 1 · Income Determination: AD / AS diagrams, equilibrium, consumption function, MPC / MPS, multiplier and excess / deficient demand numericals."
  ],
  [
   "2026-12-24",
-  "Physical Education",
-  "Physical Education · complete remaining theory units; focus Biomechanics, Training and Test & Measurement."
+  "English Core",
+  "Literature retrieval · one Flamingo prose / poetry set and one Vistas answer; add a timed writing-format drill."
  ],
  [
   "2026-12-25",
-  "Business Studies",
-  "Business Studies · Chapter 11 Marketing Management; product, price, place, promotion, branding and packaging."
+  "Physical Education",
+  "Revision · Units 1–5: definitions, procedures, benefits, diagrams and five blind-recall questions for weak units."
  ],
  [
   "2026-12-26",
-  "Economics",
-  "Economics · IED: Reforms, Development Experience and Comparative Development with Neighbours."
+  "Business Studies",
+  "Revision 1 · Chapters 4–6: Planning, Organising and Staffing; steps, processes, key terms and case-based MCQs."
  ],
  [
   "2026-12-27",
-  "Physical Education",
-  "Physical Education · weekly recall audit, biomechanics / training / test measurement and weak units."
+  "Economics",
+  "Revision 1 · National Income: aggregates, three methods, conversions, precautions and mixed numerical questions."
  ],
  [
   "2026-12-28",
-  "Business Studies",
-  "Business Studies · Chapters 7–8 and 10 / 12; do not omit lower-emphasis chapters."
+  "Economics",
+  "Weekly review · Macro mixed mini-set; correct Income Determination / National Income mistakes and make due Quick Recall cards."
  ],
  [
   "2026-12-29",
-  "Economics",
-  "Economics · Macro: Income Determination and National Income; AD / AS, multiplier, aggregates and numericals."
+  "Business Studies",
+  "Backlog closure · Chapters 7–8: Directing and Controlling; elements, process, importance, relationship with planning and case application."
  ],
  [
   "2026-12-30",
-  "English",
-  "English Core · close remaining Flamingo / Vistas first reading, themes, character context and extracts."
+  "Economics",
+  "Revision 1 · Money and Banking: credit creation, central-bank functions, credit-control tools and monetary-policy application."
  ],
  [
   "2026-12-31",
-  "Physical Education",
-  "Physical Education · complete remaining theory units; focus Biomechanics, Training and Test & Measurement."
+  "English Core",
+  "Reading and writing · timed unseen passage plus one prescribed writing task; check format, organisation, content and accuracy."
  ],
  [
   "2027-01-01",
-  "Business Studies",
-  "Business Studies · Chapters 7–8, 10 and 12; NCERT terms and case application."
+  "Physical Education",
+  "Revision · Biomechanics, Training and Test & Measurement; definitions, formulae / procedures, diagrams and application questions."
  ],
  [
   "2027-01-02",
-  "Economics",
-  "Economics · IED: Current Challenges (around 20 in analysed sample), Human Capital, Rural Development and Employment."
+  "Business Studies",
+  "Backlog closure · Chapter 9 Financial Management + Chapter 10 Financial Markets; decisions, capital structure, fixed / working capital, market segments and instruments."
  ],
  [
   "2027-01-03",
-  "English",
-  "English Core · weekly literature, extract and writing review; redo one weak answer."
+  "Economics",
+  "Revision 1 · Government Budget + Balance of Payments: classification, deficits, current / capital accounts and transaction-based questions."
  ],
  [
   "2027-01-04",
   "Business Studies",
-  "Business Studies · Chapter 11 Marketing Management; marketing mix and 4 / 6-mark application."
+  "Backlog closure · Chapters 11–12: Marketing Management and Consumer Protection; 4 Ps, branding / packaging / labelling, consumer rights and redressal."
  ],
  [
   "2027-01-05",
   "Economics",
-  "Economics · IED: Current Challenges, Human Capital, Rural Development, Employment and Environment."
+  "Content-closure checkpoint · IED: Human Capital, Rural Development, Employment, Environment / Sustainable Development, Economic Reforms and Comparative Development. Close all first-time learning today."
  ],
  [
   "2027-01-06",
-  "English",
-  "English Core · literature recall, extract-based answers and timed writing formats."
+  "Business Studies",
+  "Revision 2 · Chapters 1–6 closed-book recall; definitions, features, importance, principles / functions, NCERT keywords and short case-MCQ set."
  ],
  [
   "2027-01-07",
-  "Physical Education",
-  "Physical Education · definitions, procedures, diagrams, benefits and application questions."
+  "Economics",
+  "Revision 2 · Macro combined test: Income Determination, National Income, Money and Banking, Government Budget and BOP; redo incorrect numericals."
  ],
  [
   "2027-01-08",
-  "Business Studies",
-  "Business Studies · Financial Management and Marketing 4 / 6-mark PYQs."
+  "English Core",
+  "Literature revision · prose themes, character motivations, poetry imagery / devices and extract questions; write one timed long answer."
  ],
  [
   "2027-01-09",
-  "Economics",
-  "Economics · IED PYQs, case-based application and 4 / 6-mark answer practice."
+  "Physical Education",
+  "All-unit retrieval · 10-unit rapid recall, then repair Biomechanics, Training and Test & Measurement weak areas."
  ],
  [
   "2027-01-10",
-  "Physical Education",
-  "Physical Education · weekly recall audit, biomechanics / training / test measurement and weak units."
+  "Business Studies",
+  "Revision 2 · Chapters 7–12; Directing, Controlling, Financial Management, Financial Markets, Marketing and Consumer Protection."
  ],
  [
   "2027-01-11",
-  "Business Studies",
-  "Business Studies · Chapters 1–6 closed-book revision and case PYQs."
+  "Economics",
+  "Revision 2 · IED full sweep: Human Capital, Rural Development, Employment, Environment / Sustainability, Reforms and Comparative Development; one case set."
  ],
  [
   "2027-01-12",
-  "Economics",
-  "Economics · Macro PYQs: Income Determination, National Income, Money and Banking."
+  "Business Studies",
+  "Weekly review · mixed Ch. 1–12 case MCQs and a 4 / 6-mark answer; mark against NCERT value points."
  ],
  [
   "2027-01-13",
-  "English",
-  "English Core · literature recall, extract-based answers and timed writing formats."
+  "Business Studies",
+  "PYQs · case-based MCQs and 3 / 4 / 6-mark answers across the syllabus; prioritise Ch. 1–6, 9 and 11; about 11 of 20 SQP MCQs were case-based."
  ],
  [
   "2027-01-14",
-  "Physical Education",
-  "Physical Education · definitions, procedures, diagrams, benefits and application questions."
+  "Economics",
+  "PYQs · Macro 4 / 6-mark explanations, Income Determination and National Income numericals, diagrams and case applications."
  ],
  [
   "2027-01-15",
-  "Business Studies",
-  "Business Studies · full Part A / Part B mix, case MCQs and answer structure."
+  "English Core",
+  "Timed practice · reading comprehension and writing formats; correct content, organisation, format and accuracy."
  ],
  [
   "2027-01-16",
-  "Economics",
-  "Economics · mixed Macro + IED PYQs; diagrams and numerical correction."
+  "Physical Education",
+  "PYQs · case-based and long answers, diagrams, test procedures, training principles and biomechanics applications."
  ],
  [
   "2027-01-17",
-  "English",
-  "English Core · weekly literature, extract and writing review; redo one weak answer."
+  "Business Studies",
+  "PYQs · Financial Management and Marketing Management (Ch. 9 and 11); distinct value points, case applications and one 6-mark response."
  ],
  [
   "2027-01-18",
-  "Business Studies",
-  "Business Studies · Chapters 9 and 11 case-based PYQs and financial / marketing decisions."
+  "Economics",
+  "PYQs · IED 4 / 6-mark answers and cases: Current Challenges, Reforms and Comparative Development; evidence-led explanations."
  ],
  [
   "2027-01-19",
   "Economics",
-  "Economics · Budget and Balance of Payments; classification, deficits and transaction accounts."
+  "Mistake-bank retest · Macro and IED: redo wrong numericals, missed diagrams, unclear definitions and incomplete value points without notes."
  ],
  [
   "2027-01-20",
-  "English",
-  "English Core · timed section, answer correction and weak-chapter review."
+  "Business Studies",
+  "Timed section · mixed MCQs, case questions and long answers; target speed and distinct NCERT keywords, then mark and correct."
  ],
  [
   "2027-01-21",
-  "Physical Education",
-  "Physical Education · timed section, case-based questions and correction."
+  "Economics",
+  "Timed section · Macro + IED mixed set; include Income Determination and National Income numericals, a diagram and case answers."
  ],
  [
   "2027-01-22",
-  "Business Studies",
-  "Business Studies · timed mock section and value-point correction."
+  "English Core",
+  "Timed section · reading, writing and literature; identify time loss and weak question types."
  ],
  [
   "2027-01-23",
-  "Economics",
-  "Economics · timed IED section and case interpretation."
+  "Physical Education",
+  "Timed section · theory questions across all 10 units; correct definitions, steps, diagrams and applications."
  ],
  [
   "2027-01-24",
-  "Physical Education",
-  "Physical Education · weekly recall audit, biomechanics / training / test measurement and weak units."
+  "Business Studies",
+  "Weekly correction · revisit wrong case MCQs and 4 / 6-mark answers; rebuild only missing points."
  ],
  [
   "2027-01-25",
   "Business Studies",
-  "Business Studies · Chapters 7–8 and 10 / 12 mixed application questions."
+  "Full-syllabus retrieval · Chapters 1–12 keyword sweep, chapter distinctions, case cues and one mixed sectional test."
  ],
  [
   "2027-01-26",
   "Economics",
-  "Economics · timed Macro section: numericals, diagrams and interpretation."
+  "Full-syllabus retrieval · Macro + IED: formulas, aggregates, diagrams, deficits, BOP classification and IED value points."
  ],
  [
   "2027-01-27",
-  "English",
-  "English Core · timed section, answer correction and weak-chapter review."
+  "Business Studies",
+  "Weak-area repair · Chapters 7–8 and 10 / 12, then Ch. 9 Financial Management and Ch. 11 Marketing case questions."
  ],
  [
   "2027-01-28",
-  "Physical Education",
-  "Physical Education · timed section, case-based questions and correction."
+  "Economics",
+  "Weak-area repair · Current Challenges (Human Capital, Rural Development, Employment, Environment), Reforms and Comparative Development."
  ],
  [
   "2027-01-29",
   "Business Studies",
-  "Business Studies · final mixed case / long-answer test and weak-point repair."
+  "Mock correction · mixed sample-paper section; identify missing value points, imprecise NCERT terms and time-management errors."
  ],
  [
   "2027-01-30",
   "Economics",
-  "Economics · full mixed paper review, weak concepts and error bank."
+  "Mock correction · mixed Macro / IED set; check numericals, diagrams, case logic and credit control / Income Determination link."
  ],
  [
   "2027-01-31",
-  "English",
-  "English Core · weekly literature, extract and writing review; redo one weak answer."
+  "Business Studies",
+  "Phase 2 audit · chapter-wise board-readiness check; retest the three weakest chapters and prepare the Phase 3 mock list."
  ],
  [
   "2027-02-01",
@@ -1962,7 +1952,6 @@ const evenings=[
   "Final revision · formulas, formats, repeated errors and exam readiness."
  ]
 ];
-const habits=['Morning study completed','3 PM recall completed','Evening review completed','Tomorrow’s task selected','Phone kept away during study']; 
 const accountDrills=["Fundamentals · P&L Appropriation Account and 2 journal entries", "Fundamentals · Partners’ capital accounts, interest and salary adjustments", "Fundamentals · Past adjustments and guarantee of profit", "Goodwill · Average profit and super profit method", "Goodwill · Capitalisation method and hidden goodwill", "Change in PSR · New ratio, sacrificing ratio and gaining ratio", "Change in PSR · Revaluation, reserves and accumulated profits", "Admission · New ratio, sacrificing ratio and goodwill adjustment", "Admission · Revaluation Account and partners’ capital accounts", "Admission · Capital adjustment and one full 6-mark question", "Retirement · Gaining ratio and goodwill treatment", "Retirement · Revaluation, reserves and amount due to retiring partner", "Death · Share of profit up to date of death", "Death · Executor’s Account, Section 37 and instalments", "Dissolution · Realisation Account: prepare and balance", "Dissolution · Journal entries, partner capital and cash/bank", "Partnership mixed drill · 25-minute mini test", "Share Capital · Issue at par/premium and application money", "Share Capital · Calls in arrears and calls in advance", "Share Capital · Oversubscription, pro-rata and rejection", "Share Capital · Forfeiture and reissue of shares", "Share Capital · Balance Sheet presentation and working notes", "Share Capital · One full-format 6-mark question", "Debentures · Issue at par, premium and discount", "Debentures · Collateral security, interest and disclosure", "Debentures · Journal entries and one complete question", "Partnership · Redo the two weakest questions from your mistake bank", "Share Capital · Mixed issue, forfeiture and reissue practice", "Company Accounts · Financial statements and tools of analysis", "Accounting Ratios · Liquidity and solvency calculations", "Accounting Ratios · Activity and profitability calculations", "Cash Flow · Operating activities and adjustments", "Cash Flow · Investing and financing activities", "Cash Flow · Non-cash transactions and tricky adjustments", "Ratios + Cash Flow · Mixed 25-minute practice", "Partnership · Mixed admission / retirement / dissolution", "Company Accounts · Share Capital + Debentures mixed set", "Partnership · One timed 6-mark question", "Company Accounts · One timed 6-mark question", "30-minute Accounts mixed numerical test", "Mistake Bank · Redo incorrect questions without solutions", "60-minute mixed Accounts test and correction"];
 const exams=[['Physical Education','2027-02-18'],['Accountancy','2027-02-23'],['English Core','2027-03-05'],['Economics','2027-03-16'],['Business Studies','2027-04-01']];
 let activePlan=null,activeTopicKey='',notesTimer=null,flashSession=null;
@@ -2045,7 +2034,8 @@ function isPlanDone(row){
 }
 function currentPlan(){
   const today=todayKey();
-  const unfinished=evenings.filter(row=>!isPlanDone(row));
+  const planStart='2026-11-27';
+  const unfinished=evenings.filter(row=>row[0]>=planStart&&!isPlanDone(row));
   const overdue=unfinished.filter(row=>row[0]<today);
   const dueNow=unfinished.find(row=>row[0]===today);
   const upcoming=unfinished.find(row=>row[0]>today);
@@ -2132,11 +2122,12 @@ function renderPreboard(){
   const diff=diffDays(state.preboard,todayKey());$('preboardTitle').textContent=diff>0?`${diff} days to pre-boards`:diff===0?'Pre-boards start today':'Pre-board date passed';$('preboardText').textContent=dateLabel(state.preboard,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 }
 function renderCalendar(){
-  const host=$('calendarList');
-  host.innerHTML='';
+  const host=$('calendarList');host.innerHTML='';
   let accountDone=0,accountRequired=0,eveningDone=0;
+  const planStart='2026-11-27';
+  const scheduledEvenings=evenings.filter(row=>row[0]>=planStart);
   const morningByDate=new Map(morning.map(row=>[row[0],row]));
-  evenings.forEach(rowData=>{
+  scheduledEvenings.forEach(rowData=>{
     const [date,subject,topic]=rowData;
     const morningRow=morningByDate.get(date);
     const accountTask=morningRow?morningRow[2]:'Accountancy · mixed numerical practice and mistake-bank correction';
@@ -2147,116 +2138,44 @@ function renderCalendar(){
     const eveningChecked=manual||chapterDone;
     if(!isRestDay){accountRequired++;if(accountChecked)accountDone++;}
     if(eveningChecked)eveningDone++;
-
-    const row=document.createElement('div');
-    row.className='dailyCalendarRow'+(date===todayKey()?' current':'');
-    const dt=document.createElement('div');
-    dt.className='dailyCalendarDate';
-    dt.textContent=dateLabel(date);
-    const year=document.createElement('small');
-    year.textContent=dateLabel(date,{year:'numeric'});
-    dt.append(year);
-
-    const am=document.createElement('div');
-    am.className='dailyCalendarSlot am';
-    const amTop=document.createElement('div');
-    amTop.className='dailyCalendarSlotTop';
-    const amSubject=document.createElement('span');
-    amSubject.className='dailyCalendarSubject';
-    amSubject.textContent='ACCOUNTANCY';
-    const amTime=document.createElement('span');
-    amTime.className='dailyCalendarTime';
-    amTime.textContent='6:00–7:00 AM';
+    const row=document.createElement('div');row.className='dailyCalendarRow'+(date===todayKey()?' current':'');
+    const dt=document.createElement('div');dt.className='dailyCalendarDate';dt.textContent=dateLabel(date);
+    const year=document.createElement('small');year.textContent=dateLabel(date,{year:'numeric'});dt.append(year);
+    const am=document.createElement('div');am.className='dailyCalendarSlot am';
+    const amTop=document.createElement('div');amTop.className='dailyCalendarSlotTop';
+    const amSubject=document.createElement('span');amSubject.className='dailyCalendarSubject';amSubject.textContent='ACCOUNTANCY';
+    const amTime=document.createElement('span');amTime.className='dailyCalendarTime';amTime.textContent='6:00–7:00 AM';
     amTop.append(amSubject,amTime);
-    const amTask=document.createElement('div');
-    amTask.className='dailyCalendarTask';
-    amTask.textContent=accountTask;
-    am.append(amTop,amTask);
-
-    if(isRestDay){
-      const rest=document.createElement('div');
-      rest.className='dailyCalendarRest';
-      rest.textContent='PE board exam day · no compulsory Accounts drill';
-      rest.style.marginTop='7px';
-      am.append(rest);
-    }else{
-      const amLabel=document.createElement('label');
-      amLabel.className='dailyCalendarCheck';
-      amLabel.style.marginTop='8px';
-      const amInput=document.createElement('input');
-      amInput.type='checkbox';
-      amInput.checked=accountChecked;
-      amInput.addEventListener('change',()=>{
-        state.accountDrillDone[date]=amInput.checked;
-        saveState();
-        renderCalendar();
-        if(date===todayKey())renderToday();
-      });
-      const amText=document.createElement('span');
-      amText.textContent=accountChecked?'Practice done':'Mark AM practice done';
-      amLabel.append(amInput,amText);
-      am.append(amLabel);
+    const amTask=document.createElement('div');amTask.className='dailyCalendarTask';amTask.textContent=accountTask;am.append(amTop,amTask);
+    if(isRestDay){const rest=document.createElement('div');rest.className='dailyCalendarRest';rest.textContent='PE board exam day · no compulsory Accounts drill';rest.style.marginTop='7px';am.append(rest);}
+    else{
+      const amLabel=document.createElement('label');amLabel.className='dailyCalendarCheck';amLabel.style.marginTop='8px';
+      const amInput=document.createElement('input');amInput.type='checkbox';amInput.checked=accountChecked;
+      amInput.addEventListener('change',()=>{state.accountDrillDone[date]=amInput.checked;saveState();renderCalendar();if(date===todayKey())renderToday();});
+      const amText=document.createElement('span');amText.textContent=accountChecked?'Practice done':'Mark AM practice done';amLabel.append(amInput,amText);am.append(amLabel);
     }
-
-    const pm=document.createElement('div');
-    pm.className='dailyCalendarSlot pm';
-    const pmTop=document.createElement('div');
-    pmTop.className='dailyCalendarSlotTop';
-    const pmSubject=document.createElement('span');
-    pmSubject.className='dailyCalendarSubject';
-    pmSubject.textContent=subject;
-    const pmTime=document.createElement('span');
-    pmTime.className='dailyCalendarTime';
-    pmTime.textContent='8:00–9:00 PM';
-    pmTop.append(pmSubject,pmTime);
-    const pmTask=document.createElement('div');
-    pmTask.className='dailyCalendarTask';
-    pmTask.textContent=topic;
-    pm.append(pmTop,pmTask);
-    const pmLabel=document.createElement('label');
-    pmLabel.className='dailyCalendarCheck';
-    pmLabel.style.marginTop='8px';
-    const pmInput=document.createElement('input');
-    pmInput.type='checkbox';
-    pmInput.checked=eveningChecked;
-    pmInput.disabled=chapterDone;
-    pmInput.addEventListener('change',()=>{
-      state.completedCalendar[date]=pmInput.checked;
-      saveState();
-      renderAll();
-    });
-    const pmText=document.createElement('span');
-    pmText.textContent=chapterDone?'Chapter mastered':eveningChecked?'Evening done':'Mark PM session done';
-    pmLabel.append(pmInput,pmText);
-    pm.append(pmLabel);
-
-    row.append(dt,am,pm);
-    host.append(row);
+    const pm=document.createElement('div');pm.className='dailyCalendarSlot pm';
+    const pmTop=document.createElement('div');pmTop.className='dailyCalendarSlotTop';
+    const pmSubject=document.createElement('span');pmSubject.className='dailyCalendarSubject';pmSubject.textContent=subject;
+    const pmTime=document.createElement('span');pmTime.className='dailyCalendarTime';pmTime.textContent='8:00–9:00 PM';pmTop.append(pmSubject,pmTime);
+    const pmTask=document.createElement('div');pmTask.className='dailyCalendarTask';pmTask.textContent=topic;pm.append(pmTop,pmTask);
+    const pmLabel=document.createElement('label');pmLabel.className='dailyCalendarCheck';pmLabel.style.marginTop='8px';
+    const pmInput=document.createElement('input');pmInput.type='checkbox';pmInput.checked=eveningChecked;pmInput.disabled=chapterDone;
+    pmInput.addEventListener('change',()=>{state.completedCalendar[date]=pmInput.checked;saveState();renderAll();});
+    const pmText=document.createElement('span');pmText.textContent=chapterDone?'Chapter mastered':eveningChecked?'Evening done':'Mark PM session done';pmLabel.append(pmInput,pmText);pm.append(pmLabel);
+    row.append(dt,am,pm);host.append(row);
   });
-
-  const totalBlocks=accountRequired+evenings.length;
-  const completedBlocks=accountDone+eveningDone;
+  const totalBlocks=accountRequired+scheduledEvenings.length,completedBlocks=accountDone+eveningDone;
   $('calendarCount').textContent=completedBlocks+'/'+totalBlocks+' blocks';
   $('calendarBar').style.width=(totalBlocks?completedBlocks/totalBlocks*100:0)+'%';
-
-  const todayAccount=morningByDate.get(todayKey())||morning.find(x=>x[0]>=todayKey());
-  $('eveningToday').textContent=todayAccount
-    ?'6–7 AM · Accountancy · '+todayAccount[2]
-    :'The scheduled Accountancy practice calendar is complete.';
-  const eveHost=$('eveningSchedule');
-  eveHost.innerHTML='';
-  morning.filter(x=>x[0]>=todayKey()).slice(0,14).forEach(([date,subject,task])=>{
-    const item=document.createElement('div');
-    item.className='task';
-    const content=document.createElement('span');
-    const title=document.createElement('b');
-    title.textContent=dateLabel(date)+' · '+subject+' · 6–7 AM';
-    const detail=document.createElement('span');
-    detail.className='small';
-    detail.textContent=task;
-    content.append(title,document.createElement('br'),detail);
-    item.append(content);
-    eveHost.append(item);
+  const todayAccount=morning.find(x=>x[0]===todayKey()&&x[0]>=planStart)||morning.find(x=>x[0]>=todayKey()&&x[0]>=planStart);
+  $('eveningToday').textContent=todayAccount?'6–7 AM · Accountancy · '+todayAccount[2]:'The scheduled Accountancy practice calendar is complete.';
+  const eveHost=$('eveningSchedule');eveHost.innerHTML='';
+  morning.filter(x=>x[0]>=todayKey()&&x[0]>=planStart).slice(0,14).forEach(([date,subject,task])=>{
+    const item=document.createElement('div');item.className='task';const content=document.createElement('span');
+    const title=document.createElement('b');title.textContent=dateLabel(date)+' · '+subject+' · 6–7 AM';
+    const detail=document.createElement('span');detail.className='small';detail.textContent=task;
+    content.append(title,document.createElement('br'),detail);item.append(content);eveHost.append(item);
   });
 }
 function renderSyllabus(){
@@ -2277,8 +2196,34 @@ function renderExams(){
     const row=document.createElement('div');row.className='examRow';const left=document.createElement('strong');left.textContent=name;const right=document.createElement('span');right.textContent=`${dateLabel(date,{day:'numeric',month:'short',year:'numeric'})} · ${val}`;row.append(left,right);$('examList').append(row);
   });
 }
+function parsePlanLocalDateTime(value){
+  const parts=String(value||'').split('T'),d=(parts[0]||'').split('-').map(Number),t=(parts[1]||'00:00:00').split(':').map(Number);
+  return new Date(d[0],(d[1]||1)-1,d[2]||1,t[0]||0,t[1]||0,t[2]||0,999);
+}
+function formatPlanRemaining(milliseconds){
+  const mins=Math.max(0,Math.floor(milliseconds/60000)),days=Math.floor(mins/1440),hours=Math.floor((mins%1440)/60),minutes=mins%60;
+  return days+'d '+String(hours).padStart(2,'0')+'h '+String(minutes).padStart(2,'0')+'m';
+}
+function updatePlanCountdowns(){
+  const now=new Date();let activeLabel='';
+  document.querySelectorAll('[data-plan-countdown]').forEach(tile=>{
+    const start=parsePlanLocalDateTime(tile.dataset.start),end=parsePlanLocalDateTime(tile.dataset.end);
+    const value=tile.querySelector('[data-countdown-value]'),stateLabel=tile.querySelector('[data-countdown-state]');
+    tile.classList.remove('isActive','isUpcoming','isComplete');
+    if(now>end){tile.classList.add('isComplete');stateLabel.textContent='COMPLETE';value.textContent='Finished';}
+    else{
+      value.textContent=formatPlanRemaining(end-now);
+      if(now<start){tile.classList.add('isUpcoming');stateLabel.textContent='UP NEXT';}
+      else{tile.classList.add('isActive');stateLabel.textContent='IN PROGRESS';if(!activeLabel)activeLabel=tile.querySelector('strong').textContent;}
+    }
+  });
+  const focus=$('planCountdownFocus');
+  if(focus)focus.textContent=activeLabel?'Current focus: '+activeLabel+'. The timer updates automatically.':'Countdowns use your device’s local time and update automatically.';
+}
+let planCountdownTimer=null;
 function renderPlan(){
-  renderCalendar();renderSyllabus();renderExams();
+  renderCalendar();renderSyllabus();renderExams();updatePlanCountdowns();
+  if(!planCountdownTimer)planCountdownTimer=setInterval(updatePlanCountdowns,60000);
   $('partB').value=state.partB;
   $('partBNote').textContent=state.partB==='AFS'?'AFS: Financial Statements, Ratios, Cash Flow and Tools of Analysis.':state.partB==='CA'?'Computerised Accounting: Excel formulas/errors, Data Validation, Pivot Tables, vouchers and software.':'Confirm the option with your school before planning Part B.';
 }
