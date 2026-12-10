@@ -39,7 +39,7 @@ footer{text-align:center;color:#747b6a;font-size:9px;padding:28px 0 0}
 <div class="shell">
 <header class="top">
   <div class="brand"><div class="logo"><img src="recall-logo-black-160.png" alt="SHELL logo"></div><div><b>SHELL</b><small>TRAINING LOG · BUILD WITH INTENT</small></div></div>
-  <div class="topright"><span class="tag">6-DAY TRAINING SPLIT</span></div>
+  <div class="topright"><span class="tag">5-DAY TRAINING SPLIT</span></div>
 </header>
 <section class="hero">
   <div><div class="eyebrow">CONSISTENCY OVER CHAOS</div><h1>Earn your<br>next rep.</h1><p>A simple training log for progressive overload. Record the work, compare your last session, and keep the numbers honest.</p></div>
@@ -52,7 +52,7 @@ footer{text-align:center;color:#747b6a;font-size:9px;padding:28px 0 0}
 <section class="page active" id="page-train">
 <div class="grid">
 <div class="card">
-<div class="cardhead"><div><div class="eyebrow">TODAY'S WORK</div><h2 id="todayTitle">Monday · Back + Biceps</h2><div class="tiny" id="todaySub">RDL technique + back volume</div></div><span class="tag" id="dayCount">DAY 1 / 6</span></div>
+<div class="cardhead"><div><div class="eyebrow">TODAY'S WORK</div><h2 id="todayTitle">Monday · Upper A</h2><div class="tiny" id="todaySub">Chest, back + shoulder width</div></div><span class="tag" id="dayCount">DAY 1 / 7</span></div>
 <div class="stats"><div class="stat"><strong id="loggedCount">0</strong><span>EXERCISES LOGGED</span></div><div class="stat"><strong id="totalCount">6</strong><span>EXERCISES TODAY</span></div><div class="stat"><strong id="weekSessions">0</strong><span>SESSIONS THIS WEEK</span></div></div>
 <div class="progress"><div id="dayProgress"></div></div>
 <div class="tiny" style="margin-top:7px" id="progressText">Log each exercise to track your session.</div>
@@ -64,8 +64,8 @@ footer{text-align:center;color:#747b6a;font-size:9px;padding:28px 0 0}
 <div class="note" style="margin-top:12px"><b>Logging rule:</b> Dumbbells and barbells use kg. For the unlabelled cable stack, record the pin/stack position (for example, position 4), not an invented kilogram value. Use the same stack and setup when comparing sessions.</div>
 </section>
 <section class="page" id="page-week">
-<div class="card"><div class="eyebrow">THE PROGRAM</div><h2 style="margin:5px 0 7px">Your weekly split</h2><p class="tiny">Aesthetic hypertrophy focus: chest, lats, shoulder width, arms, legs and abs, with fatigue distributed across the week.</p><div class="weekgrid" id="weekGrid" style="margin-top:15px"></div></div>
-<div class="note" style="margin-top:12px"><b>Program priorities:</b> Chest 16 weekly sets; back 16; direct biceps and triceps 8 each; side delts 8; rear delts 6; quads about 11; hamstrings 6; calves 6; abs 4. Monday has no RDL so barbell rows are not paired with a hinge. Wednesday is squat-focused; Saturday is the hinge-focused lower-body session. Keep most compound sets 1–3 reps in reserve and isolation sets 0–2 reps in reserve. Add reps before load, and only add weight when all sets reach the top of the rep range with clean form.</div>
+<div class="card"><div class="eyebrow">THE PROGRAM</div><h2 style="margin:5px 0 7px">Your weekly split</h2><p class="tiny">Aesthetic hypertrophy focus: chest, lats, shoulder width, arms, legs and abs, with two recovery days and fatigue distributed across the week.</p><div class="weekgrid" id="weekGrid" style="margin-top:15px"></div></div>
+<div class="note" style="margin-top:12px"><b>Program priorities:</b> Chest 12 weekly sets; back 12; direct biceps and triceps 5 each; side delts 10; rear delts 6; quads 10; hamstrings 6; calves 6; abs 4. Monday barbell rows and Friday RDLs are separated by several days. Wednesday and Sunday are recovery days. Keep most compound sets 1–3 reps in reserve and isolation sets 0–2 reps in reserve. Add reps before load, and only add weight when all sets reach the top of the rep range with clean form.</div>
 </section>
 <section class="page" id="page-records">
 <div class="card"><div class="cardhead"><div><div class="eyebrow">PROGRESS TRACKING</div><h2>Personal records</h2><p class="tiny">Best logged load or stack position for each exercise.</p></div></div><div class="tablewrap"><table><thead><tr><th>Exercise</th><th>Best record</th><th>Last session</th><th>Last logged</th></tr></thead><tbody id="recordsBody"></tbody></table></div></div>
@@ -81,19 +81,18 @@ footer{text-align:center;color:#747b6a;font-size:9px;padding:28px 0 0}
 <div class="toast" id="toast"></div>
 <script>
 const days=[
-{name:'Monday',short:'MON',title:'Back + Biceps',desc:'Back width, thickness + arm growth',items:[
-['Barbell Row','3 × 6–10','barbell'],['Wide-Grip Lat Pulldown','3 × 8–12','cable'],['One-Arm Cable Row','2 × 10–12','cable'],['Cable Curl','2 × 10–15','cable'],['Incline Dumbbell Curl','2 × 10–12','dumbbell']]},
-{name:'Tuesday',short:'TUE',title:'Chest + Triceps',desc:'Chest strength + upper-chest focus',items:[
-['Barbell Bench Press','3 × 5–8','barbell'],['Incline Dumbbell Press','3 × 8–12','dumbbell'],['Cable Fly','2 × 12–15','cable'],['Cable Triceps Pushdown','2 × 10–15','cable'],['Overhead Cable Extension','2 × 10–15','cable'],['Cable Crunch','2 × 10–15','cable']]},
-{name:'Wednesday',short:'WED',title:'Shoulders + Quads',desc:'Squat strength + shoulder width',items:[
-['Barbell Back Squat','3 × 5–8','barbell'],['Overhead Press','3 × 6–10','barbell'],['Leg Press','3 × 10–12','machine'],['Leg Extension','2 × 12–15','machine'],['Cable Lateral Raise','4 × 12–20','cable'],['Cable Rear-Delt Fly','3 × 12–20','cable'],['Calf Raise','3 × 10–15','machine']]},
-{name:'Thursday',short:'THU',title:'Back + Biceps',desc:'Lat width, back thickness + arms',items:[
-['Neutral/Close-Grip Lat Pulldown','3 × 8–12','cable'],['Seated Cable Row','3 × 8–12','cable'],['Straight-Arm Pulldown','2 × 12–15','cable'],['Cable Curl','2 × 10–15','cable'],['Hammer Curl','2 × 10–12','dumbbell']]},
-{name:'Friday',short:'FRI',title:'Chest + Triceps',desc:'Chest volume + delt and arm detail',items:[
-['Barbell Bench Press','3 × 8–10','barbell'],['Incline Dumbbell Press','3 × 8–12','dumbbell'],['Cable Fly','2 × 12–15','cable'],['Cable Front Raise','2 × 12–15','cable'],['Cable Triceps Pushdown','2 × 10–15','cable'],['Overhead Cable Extension','2 × 10–15','cable'],['Hanging Knee Raise','2 × 8–15','bodyweight']]},
-{name:'Saturday',short:'SAT',title:'Legs + Shoulders',desc:'Posterior chain + quad and delt volume',items:[
-['Barbell Romanian Deadlift','3 × 6–8','barbell'],['Leg Press','3 × 10–15','machine'],['Seated Leg Curl','3 × 10–15','machine'],['Cable Lateral Raise','4 × 12–20','cable'],['Cable Rear-Delt Fly','3 × 12–20','cable'],['Calf Raise','3 × 10–15','machine']]},
-{name:'Sunday',short:'SUN',title:'Rest Day',desc:'Recover, eat, sleep, repeat',items:[]}
+{name:'Monday',short:'MON',title:'Upper A',desc:'Chest, back + shoulder width',items:[
+['Barbell Bench Press','3 × 5–8','barbell'],['Incline Dumbbell Press','3 × 8–12','dumbbell'],['Barbell Row','3 × 6–10','barbell'],['Wide-Grip Lat Pulldown','3 × 8–12','cable'],['Cable Lateral Raise','3 × 12–20','cable']]},
+{name:'Tuesday',short:'TUE',title:'Quads + Abs',desc:'Quad development + calves and core',items:[
+['Barbell Back Squat','3 × 5–8','barbell'],['Leg Press','3 × 10–12','machine'],['Leg Extension','2 × 12–15','machine'],['Calf Raise','3 × 10–15','machine'],['Cable Crunch','2 × 10–15','cable']]},
+{name:'Wednesday',short:'WED',title:'Rest Day',desc:'Recover, eat, sleep, repeat',items:[]},
+{name:'Thursday',short:'THU',title:'Upper B',desc:'Upper chest, back thickness + delts',items:[
+['Incline Dumbbell Press','3 × 8–12','dumbbell'],['Cable Fly','3 × 12–15','cable'],['Neutral-Grip Lat Pulldown','3 × 8–12','cable'],['Seated Cable Row','3 × 8–12','cable'],['Cable Lateral Raise','3 × 12–20','cable'],['Cable Rear-Delt Fly','3 × 12–20','cable']]},
+{name:'Friday',short:'FRI',title:'Hamstrings + Legs',desc:'Posterior chain, quads + calves',items:[
+['Barbell Romanian Deadlift','3 × 6–8','barbell'],['Seated Leg Curl','3 × 10–15','machine'],['Leg Press','2 × 10–15','machine'],['Calf Raise','3 × 10–15','machine'],['Hanging Knee Raise','2 × 8–15','bodyweight']]},
+{name:'Saturday',short:'SAT',title:'Delts + Arms',desc:'Shoulder width + direct arm work',items:[
+['Cable Lateral Raise','4 × 12–20','cable'],['Cable Rear-Delt Fly','3 × 12–20','cable'],['Cable Curl','3 × 10–15','cable'],['Hammer Curl','2 × 10–12','dumbbell'],['Cable Triceps Pushdown','3 × 10–15','cable'],['Overhead Cable Extension','2 × 10–15','cable']]},
+{name:'Sunday',short:'SUN',title:'Rest Day',desc:'Full recovery before the next week',items:[]}
 ];
 const allExercises=[...new Set(days.flatMap(d=>d.items.map(x=>x[0])))];
 const key='shell_training_log_v1';
@@ -113,7 +112,7 @@ function toast(s){let t=document.getElementById('toast');t.textContent=s;t.class
 function setPage(p){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));if(p==='records')renderRecords();if(p==='history')renderHistory()}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 function renderDayList(){document.getElementById('dayList').innerHTML=days.map((d,i)=>'<button class="daybtn '+(selectedDay===i?'selected':'')+'" data-day="'+i+'"><span class="daynum">'+d.short+'</span><span><b>'+d.title+'</b><small>'+d.desc+'</small></span><em>'+(i===6?'REST':d.items.length+' EX')+'</em></button>').join('');document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{selectedDay=Number(b.dataset.day);renderAll()}))}
-function renderExercises(){let d=days[selectedDay],date=isoToday();document.getElementById('todayTitle').textContent=d.name+' · '+d.title;document.getElementById('todaySub').textContent=d.desc;document.getElementById('dayCount').textContent='DAY '+(selectedDay+1)+' / 6';document.getElementById('sessionTitle').textContent=d.title;document.getElementById('sessionDesc').textContent=d.desc;
+function renderExercises(){let d=days[selectedDay],date=isoToday();document.getElementById('todayTitle').textContent=d.name+' · '+d.title;document.getElementById('todaySub').textContent=d.desc;document.getElementById('dayCount').textContent='DAY '+(selectedDay+1)+' / 7';document.getElementById('sessionTitle').textContent=d.title;document.getElementById('sessionDesc').textContent=d.desc;
 let logged=d.items.filter(x=>store.logs[logKey(date,x[0])]).length;document.getElementById('loggedCount').textContent=logged;document.getElementById('totalCount').textContent=d.items.length;document.getElementById('dayProgress').style.width=(d.items.length?logged/d.items.length*100:100)+'%';document.getElementById('progressText').textContent=d.items.length?(logged===d.items.length?'Session logged. Recover well.':(d.items.length-logged)+' exercise(s) left to log.'):'Rest day. Recovery is part of the program.';
 let weekStart=new Date();weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));let weekCount=Object.keys(store.logs).filter(k=>new Date(k.slice(0,10)+'T12:00:00')>=weekStart).length;document.getElementById('weekSessions').textContent=new Set(Object.keys(store.logs).filter(k=>new Date(k.slice(0,10)+'T12:00:00')>=weekStart).map(k=>k.slice(0,10))).size;
 document.getElementById('exerciseList').innerHTML=d.items.length?d.items.map((x,i)=>{let name=x[0],type=x[2],id='ex'+i,old=latest(name),today=store.logs[logKey(date,name)]||{};return '<article class="exercise"><div class="exTop"><div><b>'+name+'</b><span class="prescription">'+x[1]+' working sets</span></div><span class="exType">'+type.toUpperCase()+'</span></div><div class="loggrid"><div class="field"><label>'+unit(type)+'</label><input id="'+id+'load" type="number" min="0" step="any" placeholder="'+(type==='cable'?'e.g. 4':'e.g. 40')+'" value="'+(today.load??'')+'"></div><div class="field"><label>Reps (per set)</label><input id="'+id+'reps" type="text" placeholder="e.g. 8, 8, 7" value="'+(today.reps??'')+'"></div><div class="field"><label>RPE / Notes</label><input id="'+id+'notes" type="text" placeholder="Optional" value="'+(today.notes??'')+'"></div></div><div class="exFoot"><div class="last">LAST: <b>'+(old?fmt(old,type)+' · '+dateLabel(old.date):'No previous entry')+'</b></div><button class="save '+(today.load!==undefined?'saved':'')+'" data-save="'+i+'">'+(today.load!==undefined?'SAVED ✓':'SAVE LOG')+'</button></div></article>'}).join(''):'<div class="card empty">Rest day. No sets to log. Let adaptation happen.</div>';
