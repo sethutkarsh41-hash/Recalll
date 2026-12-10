@@ -65,7 +65,7 @@ footer{text-align:center;color:#747b6a;font-size:9px;padding:28px 0 0}
 </section>
 <section class="page" id="page-week">
 <div class="card"><div class="eyebrow">THE PROGRAM</div><h2 style="margin:5px 0 7px">Your weekly split</h2><p class="tiny">Two exposures per movement pattern, with strength and volume days separated.</p><div class="weekgrid" id="weekGrid" style="margin-top:15px"></div></div>
-<div class="note" style="margin-top:12px"><b>Recovery check:</b> Monday RDLs stay controlled at 2 × 8–10. Saturday is the heavier RDL exposure at 3 × 6–8. Keep barbell rows strict and stop sets before lower-back fatigue turns them into a different exercise. If Wednesday squats suffer, reduce Monday RDL effort or volume.</div>
+<div class="note" style="margin-top:12px"><b>Recovery check:</b> Monday RDLs stay controlled at 2 × 8–10. Thursday is the heavier RDL exposure at 3 × 6–8, performed before other back work. Saturday is squat technique plus leg curls, with no RDL. Keep Monday barbell rows strict; if Wednesday squats or Thursday RDL performance suffer, reduce Monday RDL effort or volume.</div>
 </section>
 <section class="page" id="page-records">
 <div class="card"><div class="cardhead"><div><div class="eyebrow">PROGRESS TRACKING</div><h2>Personal records</h2><p class="tiny">Best logged load or stack position for each exercise.</p></div></div><div class="tablewrap"><table><thead><tr><th>Exercise</th><th>Best record</th><th>Last session</th><th>Last logged</th></tr></thead><tbody id="recordsBody"></tbody></table></div></div>
@@ -87,12 +87,12 @@ const days=[
 ['Barbell Bench Press','3 × 5–8','barbell'],['Incline Dumbbell Press','3 × 8–12','dumbbell'],['Cable Fly','3 × 12–15','cable'],['Cable Triceps Pushdown','3 × 10–15','cable'],['Overhead Cable Extension','2 × 10–15','cable']]},
 {name:'Wednesday',short:'WED',title:'Shoulders + Quads',desc:'Squat strength + shoulder work',items:[
 ['Barbell Back Squat','3 × 5–8','barbell'],['Leg Press','3 × 10–12','machine'],['Leg Extension','2 × 12–15','machine'],['Overhead Press','3 × 6–10','barbell'],['Cable Lateral Raise','3 × 12–20','cable'],['Cable Rear-Delt Fly','2 × 12–20','cable'],['Calf Raise','3 × 10–15','machine']]},
-{name:'Thursday',short:'THU',title:'Back + Biceps',desc:'Back volume + arm work',items:[
-['Neutral/Close-Grip Lat Pulldown','3 × 8–12','cable'],['Seated Cable Row','3 × 8–12','cable'],['Straight-Arm Pulldown','2 × 12–15','cable'],['Cable Curl','3 × 10–15','cable'],['Hammer Curl','2 × 10–12','dumbbell']]},
+{name:'Thursday',short:'THU',title:'Back + Biceps',desc:'Heavy RDL + back volume + arms',items:[
+['Barbell Romanian Deadlift','3 × 6–8','barbell'],['Neutral/Close-Grip Lat Pulldown','3 × 8–12','cable'],['Seated Cable Row','3 × 8–12','cable'],['Straight-Arm Pulldown','2 × 12–15','cable'],['Cable Curl','3 × 10–15','cable'],['Hammer Curl','2 × 10–12','dumbbell']]},
 {name:'Friday',short:'FRI',title:'Chest + Triceps',desc:'Bench press volume',items:[
 ['Barbell Bench Press','3 × 8–10','barbell'],['Incline Dumbbell Press','3 × 8–12','dumbbell'],['Cable Fly','3 × 12–15','cable'],['Cable Triceps Pushdown','3 × 10–15','cable'],['Overhead Cable Extension','2 × 10–15','cable']]},
-{name:'Saturday',short:'SAT',title:'Shoulders + Legs',desc:'RDL strength + squat technique',items:[
-['Barbell Back Squat','2 × 8–10','barbell'],['Barbell Romanian Deadlift','3 × 6–8','barbell'],['Seated Leg Curl','3 × 10–15','machine'],['Cable Lateral Raise','3 × 12–20','cable'],['Cable Rear-Delt Fly','2 × 12–20','cable'],['Calf Raise','3 × 10–15','machine']]},
+{name:'Saturday',short:'SAT',title:'Shoulders + Legs',desc:'Squat technique + accessory legs',items:[
+['Barbell Back Squat','2 × 8–10','barbell'],['Seated Leg Curl','3 × 10–15','machine'],['Cable Lateral Raise','3 × 12–20','cable'],['Cable Rear-Delt Fly','2 × 12–20','cable'],['Calf Raise','3 × 10–15','machine']]},
 {name:'Sunday',short:'SUN',title:'Rest Day',desc:'Recover, eat, sleep, repeat',items:[]}
 ];
 const allExercises=[...new Set(days.flatMap(d=>d.items.map(x=>x[0])))];
