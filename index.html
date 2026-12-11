@@ -28,7 +28,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:man
 .hero h1{font:800 clamp(42px,7vw,78px)/.86 "Arial Narrow",Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase;margin:15px 0 14px}.hero p{margin:0;color:#a8aaa8;font-size:12px;max-width:54ch;line-height:1.65}
 .datebox{color:#d2d3d0;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;text-align:right;white-space:nowrap;border:1px solid var(--line);background:#1b1c1e;border-radius:2px;padding:10px 12px}
 .tabs{display:flex;gap:0;overflow:auto;padding:0;margin:0 0 18px;background:#191a1c;border:1px solid var(--line);border-radius:2px;width:max-content;max-width:100%;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs button{border:0;border-right:1px solid var(--line);background:transparent;color:#a7a8a6;border-radius:0;padding:12px 19px;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.tabs button:last-child{border-right:0}.tabs button:hover{color:#fff;background:#292a2c}.tabs button.active{background:#f0f0ed;color:#111;border-color:#f0f0ed;font-weight:800;box-shadow:none}
+.tabs button{border:0;border-right:1px solid var(--line);background:transparent;color:#a7a8a6;border-radius:0;padding:12px 19px;font:10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}.tabs button:last-child{border-right:0}.tabs button:hover{color:#fff;background:#292a2c}.tabs button.active{background:#f0f0ed;color:#111;border-color:#f0f0ed;font-weight:800;box-shadow:none}.tabs button{transition:background .22s ease,color .22s ease,border-color .22s ease}.save{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}.save:active{transform:translateY(1px) scale(.98)}.btn:active{transform:translateY(1px)}
 .page{display:none}.page.active{display:block;animation:enter .16s ease}@keyframes enter{from{opacity:.55}to{opacity:1}}
 .grid{display:grid;grid-template-columns:1.12fr .88fr;gap:10px}
 .card{position:relative;min-width:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:17px;box-shadow:none}.card:after{content:none}
@@ -105,10 +105,13 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
 <script>
 // Lenis smooth scrolling: keeps native browser scrolling and respects reduced-motion preferences.
-const shellScroll = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true });
+const shellMotionAllowed = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const shellScroll = shellMotionAllowed
+  ? new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true })
+  : null;
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  shellScroll.on('scroll', ScrollTrigger.update);
+  if (shellScroll) shellScroll.on('scroll', ScrollTrigger.update);
 }
 
 // Restrained editorial motion: a short hero entrance and scroll reveals.
@@ -131,7 +134,7 @@ function revealItems(selector, scope) {
   if (!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const root = scope || document;
   root.querySelectorAll(selector).forEach((el) => {
-    if (el.dataset.motionReady) return;
+    if (el.dataset.motionReady || !el.getClientRects().length) return;
     el.dataset.motionReady = "1";
     gsap.from(el, {
       y: 18, autoAlpha: 0, duration: 0.55, ease: "power2.out",
@@ -142,8 +145,10 @@ function revealItems(selector, scope) {
 function animatePageEntry(page) {
   if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const targets = page.querySelectorAll(".card, .note, .weekcard, .tablewrap, .historyrow");
-  gsap.fromTo(targets, { y: 10, autoAlpha: 0.65 }, {
-    y: 0, autoAlpha: 1, duration: 0.38, stagger: 0.035, overwrite: true
+  gsap.fromTo(targets, { y: 14, autoAlpha: 0 }, {
+    y: 0, autoAlpha: 1, duration: 0.48, stagger: 0.045,
+    ease: "power2.out", overwrite: true,
+    onComplete: () => gsap.set(targets, { clearProps: "transform,opacity,visibility" })
   });
 }
 
@@ -175,8 +180,8 @@ function latest(name){let a=logsFor(name);return a.length?a[a.length-1]:null}
 function record(name){let a=logsFor(name);if(!a.length)return null;return a.reduce((best,x)=>!best||Number(x.load)>Number(best.load)?x:best,null)}
 function unit(type){return type==='cable'?'Stack position':type==='machine'?'Machine setting (kg)':'Load (kg)'}
 function fmt(x,type){if(!x)return '—';return type==='cable'?'Pos. '+x.load+' · '+x.reps+' reps':x.load+' kg · '+x.reps+' reps'}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
-function setPage(p){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));if(p==='records')renderRecords();if(p==='history')renderHistory();const active=document.getElementById('page-'+p);animatePageEntry(active);if(window.ScrollTrigger)ScrollTrigger.refresh()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');if(window.gsap&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){gsap.killTweensOf(t);gsap.fromTo(t,{y:12,autoAlpha:0},{y:0,autoAlpha:1,duration:.22,ease:'power2.out'});gsap.to(t,{autoAlpha:0,y:6,duration:.2,delay:1.45,onComplete:()=>t.classList.remove('show')})}else{setTimeout(()=>t.classList.remove('show'),1700)}}
+function setPage(p){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));if(p==='records')renderRecords();if(p==='history')renderHistory();const active=document.getElementById('page-'+p);revealItems('.card, .note, .weekcard, .tablewrap, .historyrow',active);animatePageEntry(active);if(window.ScrollTrigger)ScrollTrigger.refresh()}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 function renderDayList(){document.getElementById('dayList').innerHTML=days.map((d,i)=>'<button class="daybtn '+(selectedDay===i?'selected':'')+'" data-day="'+i+'"><span class="daynum">'+d.short+'</span><span><b>'+d.title+'</b><small>'+d.desc+'</small></span><em>'+(i===6?'REST':d.items.length+' EX')+'</em></button>').join('');document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{selectedDay=Number(b.dataset.day);renderAll()}))}
 function renderExercises(){let d=days[selectedDay],date=isoToday();document.getElementById('todayTitle').textContent=d.name+' · '+d.title;document.getElementById('todaySub').textContent=d.desc;document.getElementById('dayCount').textContent='DAY '+(selectedDay+1)+' / 7';document.getElementById('sessionTitle').textContent=d.title;document.getElementById('sessionDesc').textContent=d.desc;
