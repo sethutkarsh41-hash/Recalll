@@ -57,7 +57,14 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-</style>
+/* SHELL interaction motion */
+.tabs{position:relative}.tabs-indicator{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:0;background:#f0f0ed;pointer-events:none}.tabs button{position:relative;z-index:1}.tabs button.active{background:transparent;color:#111;border-color:transparent}
+.tab-icon{display:inline-block;margin-right:6px;transition:transform .3s}.tabs button.active .tab-icon{transform:rotate(180deg) scale(1.12)}
+.card,.exercise,.weekcard{--spot-x:50%;--spot-y:50%}.card:before,.exercise:before,.weekcard:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--spot-x) var(--spot-y),rgba(216,255,112,.1),transparent 70%);transition:opacity .2s;z-index:0}.card:hover:before,.exercise:hover:before,.weekcard:hover:before{opacity:1}
+.weekcard{cursor:pointer;transition:transform .25s}.weekcard ul{max-height:0;overflow:hidden;opacity:0;margin-top:0;transition:max-height .35s,opacity .25s,margin .25s}.weekcard.expanded ul{max-height:380px;opacity:1;margin-top:10px}.weekcard header:after{content:"+";font:18px ui-monospace,monospace;color:var(--lime);transition:transform .25s}.weekcard.expanded header:after{transform:rotate(45deg)}
+.weekcard.dragging{opacity:.35}.weekcard.drop-target{outline:1px dashed var(--lime);outline-offset:-5px}.btn,.save{transition:transform .18s,padding .18s,background .18s,border-color .18s}.btn:hover,.save:hover{padding-left:15px;padding-right:15px}
+.toast.show{display:flex;align-items:center;gap:12px}.toast button{border:0;border-left:1px solid #aaa;background:none;color:#111;padding-left:12px;font:800 9px ui-monospace,monospace}
+@media(prefers-reduced-motion:reduce){.tabs-indicator,.tab-icon,.weekcard ul,.weekcard header:after{transition:none!important}}</style>
 </head>
 <body>
 <div class="shell">
@@ -71,8 +78,8 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
   <div class="hero-copy"><div class="eyebrow">FIELD NOTES / TRAINING ARCHIVE</div><h1>TRAINING<br>PROTOCOL_01</h1><p>PERFORMANCE RECORD SYSTEM / LOG EACH SESSION / REVIEW THE DATA / PROGRESS WITH INTENT.</p></div>
   <div class="datebox" id="todayLabel"></div>
 </section>
-<nav class="tabs" aria-label="Main navigation">
-<button class="active" data-page="train">Train</button><button data-page="week">Program</button><button data-page="records">Records</button><button data-page="history">History</button>
+<nav class="tabs" aria-label="Main navigation"><span class="tabs-indicator" id="tabsIndicator"></span>
+<button class="active" data-page="train"><span class="tab-icon">↗</span>Train</button><button data-page="week"><span class="tab-icon">▦</span>Program</button><button data-page="records"><span class="tab-icon">⌁</span>Records</button><button data-page="history"><span class="tab-icon">↶</span>History</button>
 </nav>
 <main>
 <section class="page active" id="page-train">
@@ -94,7 +101,7 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 <div class="note" style="margin-top:12px"><b>Program priorities:</b> Chest 12 weekly sets; back 12; direct biceps and triceps 5 each; side delts 10; rear delts 6; quads 10; hamstrings 6; calves 6; abs 4. Monday barbell rows and Friday RDLs are separated by several days. Wednesday and Sunday are recovery days. Keep most compound sets 1–3 reps in reserve and isolation sets 0–2 reps in reserve. Add reps before load, and only add weight when all sets reach the top of the rep range with clean form.</div>
 </section>
 <section class="page" id="page-records">
-<div class="card"><div class="cardhead"><div><div class="eyebrow">RECORD INDEX</div><h2>Personal records</h2><p class="tiny">Best logged load or stack position for each exercise.</p></div></div><div class="tablewrap"><table><thead><tr><th>Exercise</th><th>Best record</th><th>Last session</th><th>Last logged</th></tr></thead><tbody id="recordsBody"></tbody></table></div></div>
+<div class="card"><div class="cardhead"><div><div class="eyebrow">RECORD INDEX</div><h2>Personal records</h2><p class="tiny">Best logged load or stack position for each exercise.</p></div><button class="btn" id="sortRecords">SORT: EXERCISE ↕</button></div><div class="tablewrap"><table><thead><tr><th>Exercise</th><th>Best record</th><th>Last session</th><th>Last logged</th></tr></thead><tbody id="recordsBody"></tbody></table></div></div>
 <div class="note" style="margin-top:12px">Records are compared within the same exercise. Cable stack positions are kept as positions, not converted into kg. A higher pin number only means more load if your machine's numbering increases with resistance.</div>
 </section>
 <section class="page" id="page-history">
@@ -618,6 +625,25 @@ document.getElementById('importFile').addEventListener('change',async e=>{let f=
 // Build the initial UI before starting visual effects.
 renderAll();
 initLiquidHero();
+</script>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var nav=document.querySelector('.tabs'),bar=document.getElementById('tabsIndicator');
+function moveTab(){var b=nav.querySelector('button.active');if(!b)return;if(window.gsap&&!reduce){gsap.to(bar,{x:b.offsetLeft,width:b.offsetWidth,duration:.38,ease:'power3.out',overwrite:true});}else{bar.style.width=b.offsetWidth+'px';bar.style.transform='translateX('+b.offsetLeft+'px)';}}
+nav.addEventListener('click',function(e){var b=e.target.closest('button[data-page]');if(!b)return;moveTab();var p=document.getElementById('page-'+b.dataset.page);if(window.gsap&&!reduce){gsap.killTweensOf(p);gsap.fromTo(p,{x:12,autoAlpha:0},{x:0,autoAlpha:1,duration:.3,overwrite:true});}});
+window.addEventListener('resize',moveTab);requestAnimationFrame(moveTab);
+document.addEventListener('pointermove',function(e){var el=e.target.closest('.card,.exercise,.weekcard');if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty('--spot-x',(e.clientX-r.left)+'px');el.style.setProperty('--spot-y',(e.clientY-r.top)+'px');});
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){document.querySelectorAll('.btn,.save').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.1+'px,'+(e.clientY-r.top-r.height/2)*.12+'px)';});b.addEventListener('pointerleave',function(){b.style.transform='translate(0,0)';});});}
+document.addEventListener('click',function(e){var c=e.target.closest('.weekcard');if(!c)return;var open=c.classList.toggle('expanded');c.setAttribute('aria-expanded',String(open));if(window.gsap&&!reduce)gsap.fromTo(c,{scale:.99},{scale:1,duration:.2,overwrite:true});});
+var grid=document.getElementById('weekGrid'),drag=null;
+function wireCards(){grid.querySelectorAll('.weekcard').forEach(function(c){if(c.dataset.wired)return;c.dataset.wired='1';c.tabIndex=0;c.draggable=true;c.addEventListener('dragstart',function(){drag=c;c.classList.add('dragging');});c.addEventListener('dragend',function(){c.classList.remove('dragging');grid.querySelectorAll('.weekcard').forEach(function(x){x.classList.remove('drop-target');});});c.addEventListener('dragover',function(e){if(drag&&drag!==c){e.preventDefault();c.classList.add('drop-target');}});c.addEventListener('dragleave',function(){c.classList.remove('drop-target');});c.addEventListener('drop',function(e){e.preventDefault();c.classList.remove('drop-target');if(!drag||drag===c)return;var r=c.getBoundingClientRect();grid.insertBefore(drag,e.clientY>r.top+r.height/2?c.nextSibling:c);if(window.gsap&&!reduce)gsap.fromTo(grid.children,{y:8,autoAlpha:.7},{y:0,autoAlpha:1,duration:.25,stagger:.02,overwrite:true});});});}
+wireCards();new MutationObserver(wireCards).observe(grid,{childList:true});
+var sortMode=0,sortButton=document.getElementById('sortRecords');
+sortButton.addEventListener('click',function(){sortMode=(sortMode+1)%3;var body=document.getElementById('recordsBody'),rows=Array.from(body.querySelectorAll('tr'));rows.sort(function(a,b){if(sortMode===0)return a.cells[0].textContent.localeCompare(b.cells[0].textContent);if(sortMode===1)return b.cells[3].textContent.localeCompare(a.cells[3].textContent);return b.cells[1].textContent.localeCompare(a.cells[1].textContent);});rows.forEach(function(row){body.appendChild(row);});sortButton.textContent='SORT: '+['EXERCISE','RECENT','BEST LOAD'][sortMode]+' ↕';if(window.gsap&&!reduce)gsap.fromTo(rows,{y:7,autoAlpha:0},{y:0,autoAlpha:1,duration:.25,stagger:.02,overwrite:true});});
+var clearButton=document.getElementById('clearDay'),snapshot={};
+clearButton.addEventListener('click',function(){var d=new Date(),prefix=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'|';snapshot={};Object.keys(store.logs).forEach(function(k){if(k.indexOf(prefix)===0)snapshot[k]=store.logs[k];});setTimeout(function(){if(!Object.keys(snapshot).length)return;var t=document.getElementById('toast');t.innerHTML='Today’s session entries cleared. <button type="button" id="shellUndo">UNDO</button>';t.classList.add('show');document.getElementById('shellUndo').onclick=function(){Object.assign(store.logs,snapshot);saveStore();renderAll();t.classList.remove('show');toast('Session entries restored.');};setTimeout(function(){t.classList.remove('show');},5000);},0);},true);
+})();
 </script>
 </body>
 </html>
