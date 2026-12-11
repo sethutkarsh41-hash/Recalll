@@ -100,10 +100,52 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 <footer>SHELL · TRAIN SMART · LOG EVERYTHING · RECOVER PROPERLY</footer>
 </div>
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
 <script>
 // Lenis smooth scrolling: keeps native browser scrolling and respects reduced-motion preferences.
 const shellScroll = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true });
+if (window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  shellScroll.on('scroll', ScrollTrigger.update);
+}
+
+// Restrained editorial motion: a short hero entrance and scroll reveals.
+// GSAP matchMedia automatically reverts these when reduced motion is requested.
+let shellMotion = null;
+if (window.gsap && window.ScrollTrigger) {
+  shellMotion = gsap.matchMedia();
+  shellMotion.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.defaults({ ease: "power3.out" });
+    const intro = gsap.timeline({ defaults: { duration: 0.85 } });
+    intro.from(".top", { y: -14, autoAlpha: 0, duration: 0.55 })
+      .from(".hero .eyebrow", { y: 12, autoAlpha: 0, duration: 0.45 }, "-=0.2")
+      .from(".hero h1", { y: 34, autoAlpha: 0, duration: 0.8 }, "-=0.18")
+      .from(".hero p, .datebox", { y: 12, autoAlpha: 0, duration: 0.5, stagger: 0.08 }, "-=0.35")
+      .from(".tabs", { y: 12, autoAlpha: 0, duration: 0.45 }, "-=0.2");
+  });
+}
+
+function revealItems(selector, scope) {
+  if (!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const root = scope || document;
+  root.querySelectorAll(selector).forEach((el) => {
+    if (el.dataset.motionReady) return;
+    el.dataset.motionReady = "1";
+    gsap.from(el, {
+      y: 18, autoAlpha: 0, duration: 0.55, ease: "power2.out",
+      scrollTrigger: { trigger: el, start: "top 92%", once: true }
+    });
+  });
+}
+function animatePageEntry(page) {
+  if (!window.gsap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const targets = page.querySelectorAll(".card, .note, .weekcard, .tablewrap, .historyrow");
+  gsap.fromTo(targets, { y: 10, autoAlpha: 0.65 }, {
+    y: 0, autoAlpha: 1, duration: 0.38, stagger: 0.035, overwrite: true
+  });
+}
 
 const days=[
 {name:'Monday',short:'MON',title:'Upper A',desc:'Chest, back + shoulder width',items:[
@@ -134,19 +176,19 @@ function record(name){let a=logsFor(name);if(!a.length)return null;return a.redu
 function unit(type){return type==='cable'?'Stack position':type==='machine'?'Machine setting (kg)':'Load (kg)'}
 function fmt(x,type){if(!x)return '—';return type==='cable'?'Pos. '+x.load+' · '+x.reps+' reps':x.load+' kg · '+x.reps+' reps'}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
-function setPage(p){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));if(p==='records')renderRecords();if(p==='history')renderHistory()}
+function setPage(p){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));if(p==='records')renderRecords();if(p==='history')renderHistory();const active=document.getElementById('page-'+p);animatePageEntry(active);if(window.ScrollTrigger)ScrollTrigger.refresh()}
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 function renderDayList(){document.getElementById('dayList').innerHTML=days.map((d,i)=>'<button class="daybtn '+(selectedDay===i?'selected':'')+'" data-day="'+i+'"><span class="daynum">'+d.short+'</span><span><b>'+d.title+'</b><small>'+d.desc+'</small></span><em>'+(i===6?'REST':d.items.length+' EX')+'</em></button>').join('');document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{selectedDay=Number(b.dataset.day);renderAll()}))}
 function renderExercises(){let d=days[selectedDay],date=isoToday();document.getElementById('todayTitle').textContent=d.name+' · '+d.title;document.getElementById('todaySub').textContent=d.desc;document.getElementById('dayCount').textContent='DAY '+(selectedDay+1)+' / 7';document.getElementById('sessionTitle').textContent=d.title;document.getElementById('sessionDesc').textContent=d.desc;
-let logged=d.items.filter(x=>store.logs[logKey(date,x[0])]).length;document.getElementById('loggedCount').textContent=logged;document.getElementById('totalCount').textContent=d.items.length;document.getElementById('dayProgress').style.width=(d.items.length?logged/d.items.length*100:100)+'%';document.getElementById('progressText').textContent=d.items.length?(logged===d.items.length?'Session logged. Recover well.':(d.items.length-logged)+' exercise(s) left to log.'):'Rest day. Recovery is part of the program.';
+let logged=d.items.filter(x=>store.logs[logKey(date,x[0])]).length;document.getElementById('loggedCount').textContent=logged;document.getElementById('totalCount').textContent=d.items.length;const progressWidth=(d.items.length?logged/d.items.length*100:100)+'%';if(window.gsap)gsap.to('#dayProgress',{width:progressWidth,duration:.55,ease:'power2.out',overwrite:true});else document.getElementById('dayProgress').style.width=progressWidth;document.getElementById('progressText').textContent=d.items.length?(logged===d.items.length?'Session logged. Recover well.':(d.items.length-logged)+' exercise(s) left to log.'):'Rest day. Recovery is part of the program.';
 let weekStart=new Date();weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));let weekCount=Object.keys(store.logs).filter(k=>new Date(k.slice(0,10)+'T12:00:00')>=weekStart).length;document.getElementById('weekSessions').textContent=new Set(Object.keys(store.logs).filter(k=>new Date(k.slice(0,10)+'T12:00:00')>=weekStart).map(k=>k.slice(0,10))).size;
 document.getElementById('exerciseList').innerHTML=d.items.length?d.items.map((x,i)=>{let name=x[0],type=x[2],id='ex'+i,old=latest(name),today=store.logs[logKey(date,name)]||{};return '<article class="exercise"><div class="exTop"><div><b>'+name+'</b><span class="prescription">'+x[1]+' working sets</span></div><span class="exType">'+type.toUpperCase()+'</span></div><div class="loggrid"><div class="field"><label>'+unit(type)+'</label><input id="'+id+'load" type="number" min="0" step="any" placeholder="'+(type==='cable'?'e.g. 4':'e.g. 40')+'" value="'+(today.load??'')+'"></div><div class="field"><label>Reps (per set)</label><input id="'+id+'reps" type="text" placeholder="e.g. 8, 8, 7" value="'+(today.reps??'')+'"></div><div class="field"><label>RPE / Notes</label><input id="'+id+'notes" type="text" placeholder="Optional" value="'+(today.notes??'')+'"></div></div><div class="exFoot"><div class="last">LAST: <b>'+(old?fmt(old,type)+' · '+dateLabel(old.date):'No previous entry')+'</b></div><button class="save '+(today.load!==undefined?'saved':'')+'" data-save="'+i+'">'+(today.load!==undefined?'SAVED ✓':'SAVE LOG')+'</button></div></article>'}).join(''):'<div class="card empty">Rest day. No sets to log. Let adaptation happen.</div>';
-document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveExercise(Number(b.dataset.save))))}
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveExercise(Number(b.dataset.save))));revealItems('.exercise',document.getElementById('exerciseList'));if(window.ScrollTrigger)ScrollTrigger.refresh()}
 function saveExercise(i){let x=days[selectedDay].items[i],id='ex'+i,load=document.getElementById(id+'load').value.trim(),reps=document.getElementById(id+'reps').value.trim(),notes=document.getElementById(id+'notes').value.trim();if(load===''||reps===''){toast('Add load or stack position and reps first.');return}store.logs[logKey(isoToday(),x[0])]={load:Number(load),reps,notes,type:x[2],day:days[selectedDay].name};saveStore();renderAll();toast('Session entry saved.')}
 function renderWeek(){document.getElementById('weekGrid').innerHTML=days.map((d,i)=>'<article class="weekcard"><header><strong>'+d.name+' · '+d.title+'</strong><span class="tiny">'+(i===6?'REST':d.items.length+' EXERCISES')+'</span></header><ul>'+(d.items.length?d.items.map(x=>'<li>'+x[0]+' <span class="muted">('+x[1]+')</span></li>').join(''):'<li>Full rest / light walking</li>')+'</ul></article>').join('')}
 function renderRecords(){let rows=allExercises.map(name=>{let types=days.flatMap(d=>d.items).filter(x=>x[0]===name),type=types[0][2],pr=record(name),last=latest(name);return '<tr><td><b>'+name+'</b></td><td>'+(pr?fmt(pr,type):'—')+'</td><td>'+(last?fmt(last,type):'—')+'</td><td>'+(last?dateLabel(last.date):'—')+'</td></tr>'}).join('');document.getElementById('recordsBody').innerHTML=rows||'<tr><td colspan="4">No entries yet.</td></tr>'}
 function renderHistory(){let byDate={};Object.entries(store.logs).forEach(([k,v])=>{let date=k.slice(0,10);(byDate[date]??=[]).push({name:k.slice(11),...v})});let dates=Object.keys(byDate).sort().reverse();document.getElementById('historyList').innerHTML=dates.length?dates.map(date=>'<div class="historyrow"><span class="muted">'+dateLabel(date)+'</span><span><b>'+[...new Set(byDate[date].map(x=>x.day))].join(' / ')+'</b><small>'+byDate[date].map(x=>x.name).join(' · ')+'</small></span><b>'+byDate[date].length+' logs</b></div>').join(''):'<div class="empty">Your training history will appear here after your first saved log.</div>'}
-function renderAll(){renderDayList();renderExercises();renderWeek()}
+function renderAll(){renderDayList();renderExercises();renderWeek();revealItems('#page-train .card, #page-week .card, #page-records .card, #page-history .card, .note, .weekcard');if(window.ScrollTrigger)ScrollTrigger.refresh()}
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 document.getElementById('clearDay').addEventListener('click',()=>{let prefix=isoToday()+'|';let names=days[selectedDay].items.map(x=>x[0]);Object.keys(store.logs).forEach(k=>{if(k.startsWith(prefix)&&names.includes(k.slice(11)))delete store.logs[k]});saveStore();renderAll();toast('Today’s session entries cleared.')});
 document.getElementById('exportData').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='shell-training-backup-'+isoToday()+'.json';a.click();URL.revokeObjectURL(url)});
