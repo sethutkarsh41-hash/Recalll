@@ -617,6 +617,8 @@ document.getElementById('clearDay').addEventListener('click',()=>{let prefix=iso
 document.getElementById('exportData').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='shell-training-backup-'+isoToday()+'.json';a.click();URL.revokeObjectURL(url)});
 document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data.logs||typeof data.logs!=='object')throw Error('Invalid backup');store=data;saveStore();renderAll();renderHistory();toast('Backup restored.')}catch(err){toast('Could not read that backup file.')}e.target.value=''});
 
+// Build the initial UI before starting visual effects.
+renderAll();
 initLiquidHero();
 </script>
 </body>
