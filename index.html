@@ -58,6 +58,12 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 @media(max-width:390px){.tag{font-size:7px;padding:6px}.topright{gap:4px}.loggrid{gap:4px}.field label{font-size:7px;letter-spacing:.04em}.field input{font-size:9px;padding:9px 4px}.last{font-size:7px}.save{font-size:7px;padding:8px}.daybtn{grid-template-columns:37px 1fr auto;gap:7px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* React Bits TechText, adapted to vanilla canvas for SHELL. */
+.tech-text{position:relative;width:min(100%,720px);height:clamp(76px,10vw,116px);margin:14px 0 10px;touch-action:pan-y;user-select:none}
+.tech-text canvas{display:block;width:100%;height:100%}
+@media(max-width:760px){.tech-text{height:clamp(70px,19vw,94px);width:100%;margin:16px 0 12px}}
+
 </style>
 </head>
 <body>
@@ -69,7 +75,7 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 <section class="hero">
   <img class="hero-liquid-fallback" id="heroLiquidFallback" src="recall-logo-black-160.png" alt="" aria-hidden="true">
   <canvas class="hero-liquid" id="heroLiquid" aria-hidden="true"></canvas>
-  <div class="hero-copy"><div class="eyebrow">FIELD NOTES / TRAINING ARCHIVE</div><h1>TRAINING<br>PROTOCOL_01</h1><p>PERFORMANCE RECORD SYSTEM / LOG EACH SESSION / REVIEW THE DATA / PROGRESS WITH INTENT.</p></div>
+  <div class="hero-copy"><div class="eyebrow">FIELD NOTES / TRAINING ARCHIVE</div><div class="tech-text" id="shellTechText" role="img" aria-label="TRAINING" title="TRAINING"><canvas id="shellTechCanvas" aria-hidden="true"></canvas></div><div class="tiny" style="margin:0 0 12px;color:#c4c6c1;letter-spacing:.14em">PROTOCOL_01</div><p>PERFORMANCE RECORD SYSTEM / LOG EACH SESSION / REVIEW THE DATA / PROGRESS WITH INTENT.</p></div>
   <div class="datebox" id="todayLabel"></div>
 </section>
 <nav class="tabs" aria-label="Main navigation">
@@ -615,8 +621,115 @@ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(
 document.getElementById('clearDay').addEventListener('click',()=>{let prefix=isoToday()+'|';let names=days[selectedDay].items.map(x=>x[0]);Object.keys(store.logs).forEach(k=>{if(k.startsWith(prefix)&&names.includes(k.slice(11)))delete store.logs[k]});saveStore();renderAll();toast('Today’s session entries cleared.')});
 document.getElementById('exportData').addEventListener('click',()=>{let blob=new Blob([JSON.stringify(store,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='shell-training-backup-'+isoToday()+'.json';a.click();URL.revokeObjectURL(url)});
 document.getElementById('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data.logs||typeof data.logs!=='object')throw Error('Invalid backup');store=data;saveStore();renderAll();renderHistory();toast('Backup restored.')}catch(err){toast('Could not read that backup file.')}e.target.value=''});
+
+/* TechText canvas effect: letter outlines, selection frame, specks and idle sweep. */
+function initTechText() {
+  const host = document.getElementById('shellTechText');
+  const canvas = document.getElementById('shellTechCanvas');
+  if (!host || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const text = 'TRAINING';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let w = 1, h = 1, dpr = 1, raf = 0, visible = false, alive = true;
+  let last = 0, clock = 0, pointerInside = false, pointerX = 0, pointerY = 0;
+  let focus = -1, frame = {x:0,y:0,w:0,h:0,a:0}, glyphs = [];
+  const specks = Array.from({length:15}, (_,i)=>({seed:i,phase:((i*37)%100)/100}));
+  const fontFamily = '"Arial Narrow",Arial,sans-serif';
+  const accent = '#d8ff70';
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+  const ease = (a,b,t)=>a+(b-a)*(1-Math.exp(-t/Math.max(.001,b)));
+  function layout(){
+    const rect=host.getBoundingClientRect();
+    w=Math.max(1,rect.width);h=Math.max(1,rect.height);
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    let size=Math.min(116,h*.88,w*.9/ctx.measureText(text).width);
+    ctx.font='800 '+size+'px '+fontFamily;
+    let tracking=size*-.045;
+    const widths=Array.from(text,ch=>ctx.measureText(ch).width+tracking);
+    const total=widths.reduce((a,b)=>a+b,0)-tracking;
+    if(total>w*.94){size*=w*.94/total;ctx.font='800 '+size+'px '+fontFamily;tracking=size*-.045}
+    const ws=Array.from(text,ch=>ctx.measureText(ch).width+tracking);
+    const sum=ws.reduce((a,b)=>a+b,0)-tracking;
+    let x=(w-sum)/2;
+    const baseline=(h+size*.68)/2;
+    glyphs=Array.from(text,(ch,i)=>{const m=ctx.measureText(ch);const g={ch,x, y:baseline, w:m.width, top:baseline-size*.76, h:size*.88};x+=m.width+tracking;return g});
+  }
+  function draw(now){
+    raf=0;if(!alive||!visible)return;
+    const dt=Math.min(.05,Math.max(.001,(now-last)/1000||.016));last=now;
+    if(!reduced.matches)clock+=dt;
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    let active=-1, px=pointerX, py=pointerY;
+    if(pointerInside){
+      let best=Infinity;
+      glyphs.forEach((g,i)=>{const dx=px<g.x?g.x-px:px>g.x+g.w?px-g.x-g.w:0;const dy=py<g.top?g.top-py:py>g.top+g.h?py-g.top-g.h:0;const dist=Math.hypot(dx,dy);if(dist<best){best=dist;active=i}});
+      if(best>54)active=-1;
+    } else if(!reduced.matches && glyphs.length){
+      const t=(.5-.5*Math.cos(clock*.48))*(glyphs.length-1);
+      active=Math.round(t);
+      const g=glyphs[active];px=g.x+g.w/2;py=g.y-g.h*.42;
+    }
+    focus=active;
+    ctx.font='800 '+(glyphs[0]?.h||70)*1.02+'px '+fontFamily;
+    ctx.textBaseline='alphabetic';ctx.textAlign='left';
+    glyphs.forEach((g,i)=>{
+      ctx.save();
+      if(i===active){
+        ctx.lineWidth=1.35;ctx.strokeStyle='#d8ff70';ctx.setLineDash([4,3]);
+        ctx.strokeText(g.ch,g.x,g.y);
+        ctx.restore();
+      }else{
+        ctx.fillStyle='#f1f1ef';ctx.fillText(g.ch,g.x,g.y);ctx.restore();
+      }
+    });
+    if(active>=0){
+      const g=glyphs[active],tx=g.x-7,ty=g.top-7,tw=g.w+14,th=g.h+14;
+      frame.x=ease(frame.x,tx,dt,.075);frame.y=ease(frame.y,ty,dt,.075);
+      frame.w=ease(frame.w,tw,dt,.075);frame.h=ease(frame.h,th,dt,.075);frame.a=ease(frame.a,1,dt,.09);
+      ctx.strokeStyle=accent;ctx.fillStyle=accent;ctx.lineWidth=1;
+      ctx.globalAlpha=.55*frame.a;ctx.strokeRect(frame.x,frame.y,frame.w,frame.h);
+      const corners=[[frame.x,frame.y],[frame.x+frame.w,frame.y],[frame.x+frame.w,frame.y+frame.h],[frame.x,frame.y+frame.h]];
+      ctx.globalAlpha=.95*frame.a;corners.forEach(([x,y])=>ctx.fillRect(Math.round(x)-2,Math.round(y)-2,4,4));
+      for(const p of specks){
+        const phase=(clock*.8+p.phase)%1;if(phase>.72)continue;
+        const side=Math.floor((p.seed*1.7+clock*.5)%4),u=(p.phase+clock*.19)%1;
+        let x=frame.x,y=frame.y;
+        if(side===0){x+=u*frame.w;y-=5+(p.seed%3)*4}
+        if(side===1){x+=frame.w+5+(p.seed%3)*4;y+=u*frame.h}
+        if(side===2){x+=(1-u)*frame.w;y+=frame.h+5+(p.seed%3)*4}
+        if(side===3){x-=5+(p.seed%3)*4;y+=(1-u)*frame.h}
+        const s=2+(p.seed%3);ctx.globalAlpha=(.25+.65*Math.abs(Math.sin(clock*3+p.seed)))*frame.a;ctx.fillRect(Math.round(x),Math.round(y),s,s);
+      }
+      ctx.globalAlpha=1;
+      ctx.font='9px ui-monospace,SFMono-Regular,Menlo,monospace';ctx.fillStyle=accent;ctx.globalAlpha=.72;ctx.fillText(g.ch+'  '+Math.round(g.w)+' × '+Math.round(g.h),frame.x,frame.y-9);ctx.globalAlpha=1;
+    }else frame.a=ease(frame.a,0,dt,.1);
+    if(!reduced.matches||frame.a>.01)raf=requestAnimationFrame(draw);
+  }
+  function wake(){if(raf||!visible||!alive)return;last=performance.now();raf=requestAnimationFrame(draw)}
+  function resize(){layout();wake()}
+  function locate(e){const r=host.getBoundingClientRect();pointerX=e.clientX-r.left;pointerY=e.clientY-r.top}
+  function move(e){locate(e);pointerInside=true;wake()}
+  function leave(){pointerInside=false;wake()}
+  host.addEventListener('pointermove',move,{passive:true});
+  host.addEventListener('pointerenter',move,{passive:true});
+  host.addEventListener('pointerleave',leave,{passive:true});
+  const ro=new ResizeObserver(resize);ro.observe(host);
+  const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0}});
+  io.observe(host);
+  const motion=()=>{if(reduced.matches){clock=0;pointerInside=false}wake()};
+  reduced.addEventListener?.('change',motion);
+  layout();
+  return ()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();io.disconnect();host.removeEventListener('pointermove',move);host.removeEventListener('pointerenter',move);host.removeEventListener('pointerleave',leave);reduced.removeEventListener?.('change',motion)};
+}
+
+
 renderAll();
 initLiquidHero();
+initTechText();
 </script>
 </body>
 </html>
