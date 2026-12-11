@@ -64,7 +64,39 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 .weekcard{cursor:pointer;transition:transform .25s}.weekcard ul{max-height:0;overflow:hidden;opacity:0;margin-top:0;transition:max-height .35s,opacity .25s,margin .25s}.weekcard.expanded ul{max-height:380px;opacity:1;margin-top:10px}.weekcard header:after{content:"+";font:18px ui-monospace,monospace;color:var(--lime);transition:transform .25s}.weekcard.expanded header:after{transform:rotate(45deg)}
 .weekcard.dragging{opacity:.35}.weekcard.drop-target{outline:1px dashed var(--lime);outline-offset:-5px}.btn,.save{transition:transform .18s,padding .18s,background .18s,border-color .18s}.btn:hover,.save:hover{padding-left:15px;padding-right:15px}
 .toast.show{display:flex;align-items:center;gap:12px}.toast button{border:0;border-left:1px solid #aaa;background:none;color:#111;padding-left:12px;font:800 9px ui-monospace,monospace}
-@media(prefers-reduced-motion:reduce){.tabs-indicator,.tab-icon,.weekcard ul,.weekcard header:after{transition:none!important}}</style>
+@media(prefers-reduced-motion:reduce){.tabs-indicator,.tab-icon,.weekcard ul,.weekcard header:after{transition:none!important}}
+/* Records: dense, glanceable archive layout */
+.records-page{padding-bottom:2px}
+.records-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 9px;padding:0 1px}
+.records-heading h2{font:700 21px/1.05 "Arial Narrow",Arial,sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:4px 0}
+.records-heading .tiny{margin:4px 0 0;font-size:8px}
+.records-heading .btn{padding:7px 8px;font-size:8px;white-space:nowrap}
+.records-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.record-tile{min-width:0;min-height:72px;padding:8px 8px 7px;background:#191a1c;border:1px solid #414244;border-radius:2px;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.record-name{font:700 9px/1.15 Arial,sans-serif;letter-spacing:.005em;text-transform:uppercase;color:#f1f1ef;overflow-wrap:anywhere}
+.record-values{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.record-value{min-width:0;color:#d8ff70;font:600 10px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.record-value.last-value{color:#e1e2df}
+.record-label{display:block;color:#858785;font:7px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;margin-bottom:3px}
+.record-date{font:7px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#858785}
+.records-footnote{margin:7px 1px 0;color:#858785;font:7px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace}
+.record-empty{grid-column:1/-1;padding:18px;text-align:center;color:var(--muted);font:9px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line)}
+@media(max-width:760px){
+ .records-heading{margin-bottom:7px}
+ .records-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .record-tile{min-height:68px;padding:7px 6px 6px;gap:4px}
+ .record-name{font-size:8px;line-height:1.12}
+ .record-value{font-size:9px}
+ .record-label{font-size:6px}
+ .record-date{font-size:6px}
+ .records-footnote{margin-top:6px}
+}
+@media(max-width:360px){
+ .records-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .record-tile{min-height:66px}
+}
+
+</style>
 </head>
 <body>
 <div class="shell">
@@ -100,9 +132,10 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 <div class="card"><div class="eyebrow">PROGRAM DIRECTORY</div><h2 style="margin:5px 0 7px">Your weekly split</h2><p class="tiny">Aesthetic hypertrophy focus: chest, lats, shoulder width, arms, legs and abs, with two recovery days and fatigue distributed across the week.</p><div class="weekgrid" id="weekGrid" style="margin-top:15px"></div></div>
 <div class="note" style="margin-top:12px"><b>Program priorities:</b> Chest 12 weekly sets; back 12; direct biceps and triceps 5 each; side delts 10; rear delts 6; quads 10; hamstrings 6; calves 6; abs 4. Monday barbell rows and Friday RDLs are separated by several days. Wednesday and Sunday are recovery days. Keep most compound sets 1–3 reps in reserve and isolation sets 0–2 reps in reserve. Add reps before load, and only add weight when all sets reach the top of the rep range with clean form.</div>
 </section>
-<section class="page" id="page-records">
-<div class="card"><div class="cardhead"><div><div class="eyebrow">RECORD INDEX</div><h2>Personal records</h2><p class="tiny">Best logged load or stack position for each exercise.</p></div><button class="btn" id="sortRecords">SORT: EXERCISE ↕</button></div><div class="tablewrap"><table><thead><tr><th>Exercise</th><th>Best record</th><th>Last session</th><th>Last logged</th></tr></thead><tbody id="recordsBody"></tbody></table></div></div>
-<div class="note" style="margin-top:12px">Records are compared within the same exercise. Cable stack positions are kept as positions, not converted into kg. A higher pin number only means more load if your machine's numbering increases with resistance.</div>
+<section class="page records-page" id="page-records">
+<div class="records-heading"><div><div class="eyebrow">RECORD INDEX / ALL EXERCISES</div><h2>Personal records</h2><p class="tiny">Best load · latest performance · last logged</p></div><button class="btn" id="sortRecords">SORT: EXERCISE ↕</button></div>
+<div class="records-grid" id="recordsGrid" aria-live="polite"></div>
+<p class="records-footnote">Cable values are stack positions, not kg.</p>
 </section>
 <section class="page" id="page-history">
 <div class="card"><div class="cardhead"><div><div class="eyebrow">ARCHIVE LOG</div><h2>Recent sessions</h2></div><button class="btn danger" id="exportData">Export data</button></div><div id="historyList"></div></div>
@@ -616,7 +649,8 @@ document.getElementById('exerciseList').innerHTML=d.items.length?d.items.map((x,
 document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>saveExercise(Number(b.dataset.save))));revealItems('.exercise',document.getElementById('exerciseList'));if(window.ScrollTrigger)ScrollTrigger.refresh()}
 function saveExercise(i){let x=days[selectedDay].items[i],id='ex'+i,load=document.getElementById(id+'load').value.trim(),reps=document.getElementById(id+'reps').value.trim(),notes=document.getElementById(id+'notes').value.trim();if(load===''||reps===''){toast('Add load or stack position and reps first.');return}store.logs[logKey(isoToday(),x[0])]={load:Number(load),reps,notes,type:x[2],day:days[selectedDay].name};saveStore();renderAll();toast('Session entry saved.')}
 function renderWeek(){document.getElementById('weekGrid').innerHTML=days.map((d,i)=>'<article class="weekcard"><header><strong>'+d.name+' · '+d.title+'</strong><span class="tiny">'+(i===6?'REST':d.items.length+' EXERCISES')+'</span></header><ul>'+(d.items.length?d.items.map(x=>'<li>'+x[0]+' <span class="muted">('+x[1]+')</span></li>').join(''):'<li>Full rest / light walking</li>')+'</ul></article>').join('')}
-function renderRecords(){let rows=allExercises.map(name=>{let types=days.flatMap(d=>d.items).filter(x=>x[0]===name),type=types[0][2],pr=record(name),last=latest(name);return '<tr><td><b>'+name+'</b></td><td>'+(pr?fmt(pr,type):'—')+'</td><td>'+(last?fmt(last,type):'—')+'</td><td>'+(last?dateLabel(last.date):'—')+'</td></tr>'}).join('');document.getElementById('recordsBody').innerHTML=rows||'<tr><td colspan="4">No entries yet.</td></tr>'}
+let recordsSortMode=0;
+function renderRecords(){let names=[...allExercises];if(recordsSortMode===1)names.sort((a,b)=>(latest(b)?.date||'').localeCompare(latest(a)?.date||''));else if(recordsSortMode===2)names.sort((a,b)=>Number(record(b)?.load||-1)-Number(record(a)?.load||-1));else names.sort((a,b)=>a.localeCompare(b));let html=names.map(name=>{let type=days.flatMap(d=>d.items).find(x=>x[0]===name)[2],pr=record(name),last=latest(name);let best=pr?(type==='cable'?'P'+pr.load:pr.load+'kg'):'—';let recent=last?(type==='cable'?'P'+last.load:last.load+'kg'):'—';return '<article class="record-tile"><div class="record-name">'+name+'</div><div class="record-values"><div><span class="record-label">BEST</span><div class="record-value">'+best+'</div></div><div><span class="record-label">LAST</span><div class="record-value last-value">'+recent+'</div></div></div><div class="record-date">'+(last?dateLabel(last.date):'NO LOG YET')+'</div></article>'}).join('');document.getElementById('recordsGrid').innerHTML=html||'<div class="record-empty">No exercises found.</div>'}
 function renderHistory(){let byDate={};Object.entries(store.logs).forEach(([k,v])=>{let date=k.slice(0,10);(byDate[date]??=[]).push({name:k.slice(11),...v})});let dates=Object.keys(byDate).sort().reverse();document.getElementById('historyList').innerHTML=dates.length?dates.map(date=>'<div class="historyrow"><span class="muted">'+dateLabel(date)+'</span><span><b>'+[...new Set(byDate[date].map(x=>x.day))].join(' / ')+'</b><small>'+byDate[date].map(x=>x.name).join(' · ')+'</small></span><b>'+byDate[date].length+' logs</b></div>').join(''):'<div class="empty">Your training history will appear here after your first saved log.</div>'}
 function renderAll(){renderDayList();renderExercises();renderWeek();revealItems('#page-train .card, #page-week .card, #page-records .card, #page-history .card, .note, .weekcard');if(window.ScrollTrigger)ScrollTrigger.refresh()}
 document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -641,8 +675,8 @@ document.addEventListener('click',function(e){var c=e.target.closest('.weekcard'
 var grid=document.getElementById('weekGrid'),drag=null;
 function wireCards(){grid.querySelectorAll('.weekcard').forEach(function(c){if(c.dataset.wired)return;c.dataset.wired='1';c.tabIndex=0;c.draggable=true;c.addEventListener('dragstart',function(){drag=c;c.classList.add('dragging');});c.addEventListener('dragend',function(){c.classList.remove('dragging');grid.querySelectorAll('.weekcard').forEach(function(x){x.classList.remove('drop-target');});});c.addEventListener('dragover',function(e){if(drag&&drag!==c){e.preventDefault();c.classList.add('drop-target');}});c.addEventListener('dragleave',function(){c.classList.remove('drop-target');});c.addEventListener('drop',function(e){e.preventDefault();c.classList.remove('drop-target');if(!drag||drag===c)return;var r=c.getBoundingClientRect();grid.insertBefore(drag,e.clientY>r.top+r.height/2?c.nextSibling:c);if(window.gsap&&!reduce)gsap.fromTo(grid.children,{y:8,autoAlpha:.7},{y:0,autoAlpha:1,duration:.25,stagger:.02,overwrite:true});});});}
 wireCards();new MutationObserver(wireCards).observe(grid,{childList:true});
-var sortMode=0,sortButton=document.getElementById('sortRecords');
-sortButton.addEventListener('click',function(){sortMode=(sortMode+1)%3;var body=document.getElementById('recordsBody'),rows=Array.from(body.querySelectorAll('tr'));rows.sort(function(a,b){if(sortMode===0)return a.cells[0].textContent.localeCompare(b.cells[0].textContent);if(sortMode===1)return b.cells[3].textContent.localeCompare(a.cells[3].textContent);return b.cells[1].textContent.localeCompare(a.cells[1].textContent);});rows.forEach(function(row){body.appendChild(row);});sortButton.textContent='SORT: '+['EXERCISE','RECENT','BEST LOAD'][sortMode]+' ↕';if(window.gsap&&!reduce)gsap.fromTo(rows,{y:7,autoAlpha:0},{y:0,autoAlpha:1,duration:.25,stagger:.02,overwrite:true});});
+var sortButton=document.getElementById('sortRecords');
+sortButton.addEventListener('click',function(){recordsSortMode=(recordsSortMode+1)%3;sortButton.textContent='SORT: '+['EXERCISE','RECENT','BEST LOAD'][recordsSortMode]+' ↕';renderRecords();var tiles=Array.from(document.querySelectorAll('#recordsGrid .record-tile'));if(window.gsap&&!reduce)gsap.fromTo(tiles,{y:7,autoAlpha:0},{y:0,autoAlpha:1,duration:.25,stagger:.012,overwrite:true});});
 var clearButton=document.getElementById('clearDay'),snapshot={};
 clearButton.addEventListener('click',function(){var d=new Date(),prefix=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'|';snapshot={};Object.keys(store.logs).forEach(function(k){if(k.indexOf(prefix)===0)snapshot[k]=store.logs[k];});setTimeout(function(){if(!Object.keys(snapshot).length)return;var t=document.getElementById('toast');t.innerHTML='Today’s session entries cleared. <button type="button" id="shellUndo">UNDO</button>';t.classList.add('show');document.getElementById('shellUndo').onclick=function(){Object.assign(store.logs,snapshot);saveStore();renderAll();t.classList.remove('show');toast('Session entries restored.');};setTimeout(function(){t.classList.remove('show');},5000);},0);},true);
 })();
