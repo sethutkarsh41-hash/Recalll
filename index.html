@@ -97,11 +97,17 @@ footer{text-align:left;color:#858785;font:8px ui-monospace,SFMono-Regular,Menlo,
 }
 
 
-/* Subtle pixel-life background */
-#shellPixelLife{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.24;image-rendering:pixelated}
-.shell{z-index:2}
-@media(max-width:760px){#shellPixelLife{opacity:.17}}
-@media(prefers-reduced-motion:reduce){#shellPixelLife{opacity:.13}}
+/* Visible, understated pixel-life background */
+#shellPixelLife{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.42;image-rendering:pixelated}
+.shell{z-index:auto}
+.shell>*{position:relative;z-index:2}
+.card,.exercise,.weekcard,.record-tile{background-color:rgba(25,26,28,.88)}
+.stats .stat{background-color:rgba(17,18,20,.9)}
+@media(max-width:760px){
+  #shellPixelLife{opacity:.36}
+  .card,.exercise,.weekcard,.record-tile{background-color:rgba(25,26,28,.86)}
+}
+@media(prefers-reduced-motion:reduce){#shellPixelLife{opacity:.3}}
 
 </style>
 </head>
@@ -698,23 +704,31 @@ clearButton.addEventListener('click',function(){var d=new Date(),prefix=d.getFul
   const ctx=canvas.getContext('2d',{alpha:true});
   if(!ctx)return;
   const sprites=[
-    {name:'fish',p:{'.':null,'D':'#718b65','B':'#b7d77b','W':'#e7f2c7','E':'#26352b'},a:[
+    {name:'coral-fish',p:{'.':null,'D':'#713e4f','B':'#ff927c','L':'#ffc3a8','W':'#fff1d8'},a:[
       '....D.....','...DBD....','..DBBBD...','.DBBBBBBD.','..DBWBBBD.','...DBBBD..','....DBD...','.....D....'
     ]},
-    {name:'turtle',p:{'.':null,'D':'#344f45','G':'#79a98a','L':'#b8d2a2','S':'#d5e2b8'},a:[
+    {name:'mint-turtle',p:{'.':null,'D':'#245b59','G':'#55b9a5','L':'#a8e6c6','S':'#e0f6d9'},a:[
       '...GGGG....','..GDDDDG...','.GGGLLGGG..','GGGLLLLGGG.','.GGGLLGGG..','..GDDDDG...','...G..G....'
     ]},
-    {name:'jelly',p:{'.':null,'D':'#5e607b','P':'#a8a5d8','L':'#d5d0f2'},a:[
+    {name:'lilac-jelly',p:{'.':null,'D':'#62528c','P':'#ad91e8','L':'#e0caff'},a:[
       '....DDDD....','..DDPPPPDD..','.DPPPPPPPPD.','.DPPPLPPPPD.','..DPPPPPPD..','...P..P..P...','...P..P..P...'
     ]},
-    {name:'smallfish',p:{'.':null,'D':'#526b7b','B':'#9ac7d4','W':'#e5f5ed'},a:[
+    {name:'lagoon-fish',p:{'.':null,'D':'#285b78','B':'#57b9d0','W':'#d8f7ee'},a:[
       '...D....','..DBD...','.DBBBD..','DBBBBBD.','.DBWBD..','..DBD...','...D....'
+    ]},
+    {name:'gold-fish',p:{'.':null,'D':'#79552a','B':'#e7b85e','W':'#fff0b8'},a:[
+      '...D.....','..DBD....','.DBBBD...','DBBBBBD..','.DBWBD...','..DBD....','...D.....'
     ]}
   ];
-  const creatures=Array.from({length:8},(_,i)=>({
-    type:[0,3,1,0,2,3,0,1][i],x:Math.random()*innerWidth,y:80+Math.random()*Math.max(180,innerHeight-130),
-    speed:(.12+Math.random()*.25)*(i%3===0?-1:1),scale:2.4+Math.random()*2.1,
-    phase:Math.random()*Math.PI*2,amp:5+Math.random()*13,alpha:.55+Math.random()*.35
+  const creatures=Array.from({length:9},(_,i)=>({
+    type:[0,3,1,2,0,4,3,1,0][i],
+    x:Math.random()*innerWidth,
+    y:Math.max(70,Math.min(innerHeight-95,[innerHeight*.34,innerHeight*.46,innerHeight*.61,innerHeight*.76,innerHeight*.28,innerHeight*.53,innerHeight*.7,innerHeight*.86,innerHeight*.42][i]+(Math.random()-.5)*75)),
+    speed:(.16+Math.random()*.17)*(i%3===0?-1:1),
+    scale:3.2+Math.random()*2.2,
+    phase:Math.random()*Math.PI*2,
+    amp:4+Math.random()*9,
+    alpha:.72+Math.random()*.22
   }));
   let w=0,h=0,dpr=1,raf=0,last=0,visible=true;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
@@ -737,11 +751,11 @@ clearButton.addEventListener('click',function(){var d=new Date(),prefix=d.getFul
         const color=s.p[ch];if(color){ctx.fillStyle=color;ctx.fillRect(Math.round(xx*scale),Math.round(yy*scale),scale,scale)}
       }));
       // A few tiny bubbles trailing each swimmer.
-      ctx.globalAlpha=c.alpha*.48;ctx.fillStyle='#c9e5c9';
+      ctx.globalAlpha=c.alpha*.62;ctx.fillStyle='#d9f2e8';
       if(i%2===0){ctx.fillRect(-scale*2,scale*2,scale,scale);ctx.fillRect(-scale*4,-scale,scale,scale)}
       ctx.restore();
       if(!reduce.matches){
-        c.x+=c.speed*(now-last||16)*.045;
+        c.x+=c.speed*(now-last||16)*.035;
         if(c.speed>0&&c.x>w+width+20)c.x=-width-20;
         if(c.speed<0&&c.x<-width-20)c.x=w+20;
       }
